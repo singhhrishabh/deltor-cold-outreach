@@ -89,7 +89,19 @@ def cmd_today(date_override = nil)
   end
 
   if wday <= 3 # Mon, Tue, Wed
-    if batches.size < 6
+    pending_new = batches.find { |b| b["email1_sent"].to_i == 0 }
+    if pending_new
+      bnum = pending_new["batch_number"].to_i
+      wnum = pending_new["week_number"].to_i
+      result[:phase] = "WEEK_#{wnum}_NEW_LEADS"
+      result[:actions] << {
+        type: "NEW_LEADS",
+        batch_number: bnum,
+        week_number: wnum,
+        count: 50,
+        description: "Continue Batch #{bnum}/6 (Week #{wnum}) pending Email #1 sends across remaining regions."
+      }
+    elsif batches.size < 6
       # Week 1 (batches 1-3) or Week 2 (batches 4-6): New 50 leads
       next_batch = batches.size + 1
       week_num = next_batch <= 3 ? 1 : 2

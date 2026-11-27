@@ -160,7 +160,18 @@ def ensure_today_batch_researched(batch_num, env)
 
   raw_json = gemini_generate(api_key, research_prompt, use_search: true)
   leads = JSON.parse(raw_json)
+  leads.each do |l|
+    r = l["region"].to_s.upcase.gsub(/[\s-]+/, "_")
+    l["region"] = case r
+                  when /MENA|UAE|DUBAI|SAUDI|MIDDLE_EAST/ then "MENA"
+                  when /UK|UNITED_KINGDOM|LONDON|BRITAIN/  then "UK"
+                  when /EAST|NY|NEW_YORK|MIAMI|BOSTON/     then "US_EAST"
+                  when /WEST|CA|LA|LOS_ANGELES|SF/         then "US_WEST"
+                  else %w[MENA UK US_EAST US_WEST].include?(r) ? r : "MENA"
+                  end
+  end
   valid_leads = leads.select { |l| l["email"].to_s.include?("@") && valid_mx?(l["email"]) }.first(50)
+  abort("No MX-verified leads returned by Gemini for Batch #{batch_num}") if valid_leads.empty?
   log_line("PHASE-1", "STEP-5", "DONE", "MX-verified #{valid_leads.size} leads for Batch #{batch_num}.")
 
   sorted = valid_leads.sort_by { |l| { "HOT" => 0, "WARM" => 1, "COLD" => 2 }[l["signal_tier"]] || 2 }
