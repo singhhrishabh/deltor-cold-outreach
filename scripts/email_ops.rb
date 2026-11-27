@@ -119,7 +119,7 @@ def send_via_smtp(opts, env)
   raw_msg = headers.join("\r\n") + "\r\n\r\n" + mime_body.gsub("\r\n", "\n").gsub("\n", "\r\n")
 
   ctx = OpenSSL::SSL::SSLContext.new
-  ctx.verify_mode = OpenSSL::SSL::VERIFY_PEER
+  ctx.set_params(verify_mode: OpenSSL::SSL::VERIFY_PEER)
   smtp = Net::SMTP.new(smtp_host, smtp_port)
   smtp.enable_tls(ctx)
   smtp.open_timeout = 20

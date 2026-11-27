@@ -351,7 +351,7 @@ def verify_live_connections!(env)
     abort("MAILBOX_#{mb}_PASSWORD missing in .env") if pass.empty?
     domain = email.split("@").last
     ctx = OpenSSL::SSL::SSLContext.new
-    ctx.verify_mode = OpenSSL::SSL::VERIFY_PEER
+    ctx.set_params(verify_mode: OpenSSL::SSL::VERIFY_PEER)
     smtp = Net::SMTP.new(smtp_host, smtp_port)
     smtp.enable_tls(ctx)
     smtp.open_timeout = 20
