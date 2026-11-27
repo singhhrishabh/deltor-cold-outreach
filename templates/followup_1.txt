@@ -1,0 +1,7 @@
+{{first_name}},
+
+Quick follow-up—we deployed a custom {{ai_solution_name}} workflow for a similar {{niche_label}} team and **cut manual turnaround by 70% in 14 days**.
+
+Happy to map a **zero-risk 14-day pilot** around {{company}}'s exact setup.
+
+Worth **12 minutes this week**?

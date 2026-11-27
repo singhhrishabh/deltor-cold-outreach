@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deltor AI — Cold Outreach CRM</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #1a2234;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      display: grid; place-items: center; font-weight: 700; color: #fff;
+    }
+    .brand h1 { font-size: 16px; margin: 0; }
+    .brand small { color: var(--muted); font-size: 12px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.live { color: var(--green); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
+    button, .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    main { max-width: 1380px; margin: 0 auto; padding: 20px 24px 48px; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 24px; font-weight: 700; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border);
+      margin-bottom: 18px; overflow-x: auto;
+    }
+    .tab {
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      border-radius: 0; padding: 10px 14px; color: var(--muted); font-weight: 600;
+    }
+    .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 15px; }
+
+    .week-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 960px) { .week-grid { grid-template-columns: 1fr; } }
+    .week-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .week-col h3 { margin: 0 0 10px; font-size: 14px; color: var(--blue); }
+    .day-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; border-radius: 8px; background: var(--surface);
+      border: 1px solid var(--border); margin-bottom: 8px; font-size: 12.5px;
+    }
+    .day-row.off { opacity: 0.55; }
+
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center;
+    }
+    input, select, textarea {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 13px;
+    }
+    input[type="search"] { min-width: 240px; flex: 1; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .b-hot { background: rgba(239,68,68,0.16); color: #fca5a5; }
+    .b-warm { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .b-cold { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .b-green { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+    .b-purple { background: var(--accent-soft); color: #a5b4fc; }
+    .b-muted { background: var(--surface-2); color: var(--muted); }
+
+    .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .kanban-col { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; min-height: 220px; }
+    .kanban-col h4 { margin: 0 0 10px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+    .deal-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; margin-bottom: 8px; font-size: 12.5px;
+    }
+
+    .mb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .mb-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13px; }
+    .bar { height: 7px; border-radius: 999px; background: var(--surface); overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--blue)); }
+
+    dialog {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; width: min(520px, 92vw);
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.65); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .form-grid .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .form-grid input, .form-grid select { width: 100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">D</div>
+      <div>
+        <h1>Deltor AI — Outreach CRM</h1>
+        <small>3-Week Strategy · 300 Leads · 2 Follow-Ups · Real Estate &amp; Law Firms</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="mode-pill" class="pill">Static Snapshot</span>
+      <button onclick="openAddLeadModal()" class="btn-primary" id="add-lead-btn">+ Add Lead</button>
+      <button onclick="downloadCsv()">Export CSV</button>
+      <button onclick="refreshData()">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid" id="kpis"></section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="strategy">3-Week Strategy</button>
+      <button class="tab" data-tab="leads">People / Leads</button>
+      <button class="tab" data-tab="companies">Companies</button>
+      <button class="tab" data-tab="deals">Deals Pipeline</button>
+      <button class="tab" data-tab="activity">Activity Log</button>
+    </nav>
+
+    <section id="tab-strategy" class="panel active">
+      <div class="card">
+        <h2>3-Week Execution Plan (50 Emails/Day · 10/Mailbox · Sun OFF)</h2>
+        <div class="week-grid" id="week-grid"></div>
+      </div>
+      <div class="card">
+        <h2>5 Mailboxes · Reputation &amp; Load (30/day Safe Warmup Limit, Using 10/day)</h2>
+        <div class="mb-grid" id="mb-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-leads" class="panel">
+      <div class="filters">
+        <input type="search" id="f-search" placeholder="Search contact, email, company..." oninput="renderLeads()" />
+        <select id="f-tier" onchange="renderLeads()">
+          <option value="">All Tiers</option>
+          <option value="HOT">HOT</option>
+          <option value="WARM">WARM</option>
+          <option value="COLD">COLD</option>
+        </select>
+        <select id="f-niche" onchange="renderLeads()">
+          <option value="">All Niches</option>
+          <option value="real_estate">Real Estate</option>
+          <option value="law_firm">Law Firms</option>
+        </select>
+        <select id="f-region" onchange="renderLeads()">
+          <option value="">All Regions</option>
+          <option value="MENA">MENA</option>
+          <option value="UK">UK</option>
+          <option value="US_EAST">US East</option>
+          <option value="US_WEST">US West</option>
+        </select>
+        <select id="f-status" onchange="renderLeads()">
+          <option value="">All Statuses</option>
+          <option>New</option>
+          <option>Emailed</option>
+          <option>Follow-up 1</option>
+          <option>Follow-up 2</option>
+          <option>Replied</option>
+          <option>Bounced</option>
+          <option>Unsubscribed</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Batch</th>
+              <th>Tier</th>
+              <th>Contact</th>
+              <th>Company / Niche</th>
+              <th>Region / TZ</th>
+              <th>Mailbox</th>
+              <th>Status</th>
+              <th>Next Action</th>
+              <th>Touchpoints</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-companies" class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Niche</th>
+              <th>Region</th>
+              <th>Tier / Signals</th>
+              <th>Workflow Pain Point</th>
+              <th>Recommended AI Solution</th>
+            </tr>
+          </thead>
+          <tbody id="companies-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-deals" class="panel">
+      <div class="kanban" id="deals-kanban"></div>
+    </section>
+
+    <section id="tab-activity" class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>Type</th>
+              <th>Mailbox</th>
+              <th>Contact / Company</th>
+              <th>Subject</th>
+              <th>Message-ID</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="activity-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="add-lead-dialog">
+    <h3 style="margin-top:0">Add Lead to CRM</h3>
+    <form onsubmit="submitNewLead(event)">
+      <div class="form-grid">
+        <div><label>Full Name *</label><input name="contact_name" required /></div>
+        <div><label>Title</label><input name="title" placeholder="Managing Partner / CEO" /></div>
+        <div><label>Email *</label><input name="email" type="email" required /></div>
+        <div><label>Company *</label><input name="company" required /></div>
+        <div><label>Website</label><input name="website" placeholder="example.com" /></div>
+        <div><label>Batch (1–6)</label><input name="batch_number" type="number" min="1" max="6" value="1" /></div>
+        <div>
+          <label>Niche</label>
+          <select name="niche">
+            <option value="real_estate">Real Estate</option>
+            <option value="law_firm">Law Firm</option>
+          </select>
+        </div>
+        <div>
+          <label>Region</label>
+          <select name="region">
+            <option value="MENA">MENA (Asia/Dubai)</option>
+            <option value="UK">UK (Europe/London)</option>
+            <option value="US_EAST">US East (America/New_York)</option>
+            <option value="US_WEST">US West (America/Los_Angeles)</option>
+          </select>
+        </div>
+        <div>
+          <label>Signal Tier</label>
+          <select name="signal_tier">
+            <option value="HOT">HOT</option>
+            <option value="WARM">WARM</option>
+            <option value="COLD">COLD</option>
+          </select>
+        </div>
+        <div>
+          <label>Mailbox (1–5)</label>
+          <select name="mailbox_assigned">
+            <option value="1">MB1 (rishabh@)</option>
+            <option value="2">MB2 (rishabh.singh@)</option>
+            <option value="3">MB3 (s.rishabh@)</option>
+            <option value="4">MB4 (singh@)</option>
+            <option value="5">MB5 (rishabh.s@)</option>
+          </select>
+        </div>
+        <div class="full"><label>Workflow Pain Point</label><input name="workflow_pain_point" placeholder="Slow lead response / manual contract review" /></div>
+        <div class="full"><label>Recommended AI Solution</label><input name="recommended_ai_solution" placeholder="Speed-to-Lead AI / Legal Document Analyzer" /></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" onclick="document.getElementById('add-lead-dialog').close()">Cancel</button>
+        <button type="submit" class="btn-primary">Save Lead</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script>
+    const MAILBOXES = [
+      { id: 1, email: "rishabh@deltoraihq.com", role: "HOT" },
+      { id: 2, email: "rishabh.singh@deltoraihq.com", role: "HOT / WARM" },
+      { id: 3, email: "s.rishabh@deltoraihq.com", role: "WARM" },
+      { id: 4, email: "singh@deltoraihq.com", role: "WARM / COLD" },
+      { id: 5, email: "rishabh.s@deltoraihq.com", role: "COLD" },
+    ];
+    const REGION_TZ = {
+      MENA: "Asia/Dubai",
+      UK: "Europe/London",
+      US_EAST: "America/New_York",
+      US_WEST: "America/Los_Angeles",
+    };
+    let CRM = window.CRM_DATA || { campaigns: [], batches: [], companies: [], leads: [], deals: [], touchpoints: [] };
+    let IS_LIVE = location.protocol.startsWith("http");
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    async function refreshData() {
+      if (IS_LIVE) {
+        try {
+          const r = await fetch("/api/data");
+          if (r.ok) {
+            CRM = await r.json();
+            document.getElementById("mode-pill").textContent = "Live Server Connected";
+            document.getElementById("mode-pill").classList.add("live");
+          }
+        } catch (e) { IS_LIVE = false; }
+      }
+      renderAll();
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function renderKPIs() {
+      const leads = CRM.leads || [];
+      const total = leads.length;
+      const e1 = leads.filter(l => l.email_1_sent_at).length;
+      const fu1 = leads.filter(l => l.fu1_sent_at).length;
+      const fu2 = leads.filter(l => l.fu2_sent_at).length;
+      const replies = leads.filter(l => Number(l.reply_received) === 1 || l.status === "Replied").length;
+      const bounced = leads.filter(l => l.status === "Bounced").length;
+      const totalSent = e1 + fu1 + fu2;
+      const bounceRate = totalSent ? ((bounced / totalSent) * 100).toFixed(2) : "0.00";
+      const replyRate = e1 ? ((replies / e1) * 100).toFixed(1) : "0.0";
+      const dealVal = (CRM.deals || []).filter(d => d.stage !== "Lost").reduce((a, d) => a + Number(d.value_usd || 0), 0);
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi"><div class="kpi-label">Leads in CRM</div><div class="kpi-value">${total} <small style="font-size:14px;color:var(--muted)">/ 300</small></div><div class="kpi-sub">${(CRM.batches||[]).length} / 6 batches</div></div>
+        <div class="kpi"><div class="kpi-label">Email #1 Sent</div><div class="kpi-value">${e1}</div><div class="kpi-sub">Batches 1–6</div></div>
+        <div class="kpi"><div class="kpi-label">Follow-up #1 (In-Week)</div><div class="kpi-value">${fu1}</div><div class="kpi-sub">Thu–Sat same week</div></div>
+        <div class="kpi"><div class="kpi-label">Follow-up #2 (Week 3)</div><div class="kpi-value">${fu2}</div><div class="kpi-sub">W3 Mon–Sat</div></div>
+        <div class="kpi"><div class="kpi-label">Replies</div><div class="kpi-value" style="color:var(--green)">${replies}</div><div class="kpi-sub">${replyRate}% reply rate</div></div>
+        <div class="kpi"><div class="kpi-label">Bounce Rate</div><div class="kpi-value" style="color:${Number(bounceRate) > 3 ? 'var(--red)' : 'var(--green)'}">${bounceRate}%</div><div class="kpi-sub">${bounced} bounced / ${totalSent} sent</div></div>
+        <div class="kpi"><div class="kpi-label">Pipeline Value</div><div class="kpi-value">$${dealVal.toLocaleString()}</div><div class="kpi-sub">${(CRM.deals||[]).length} deals</div></div>
+      `;
+    }
+
+    function renderStrategy() {
+      const batches = Object.fromEntries((CRM.batches || []).map(b => [Number(b.batch_number), b]));
+      const statusBadge = (done) => done ? `<span class="badge b-green">Done</span>` : `<span class="badge b-muted">Scheduled</span>`;
+
+      const weeks = [
+        {
+          title: "Week 1 · 150 New Leads + FU1",
+          rows: [
+            ["Mon", "Batch 1: 50 New Leads (Email #1)", batches[1]?.email1_sent == 1],
+            ["Tue", "Batch 2: 50 New Leads (Email #1)", batches[2]?.email1_sent == 1],
+            ["Wed", "Batch 3: 50 New Leads (Email #1)", batches[3]?.email1_sent == 1],
+            ["Thu", "Follow-up #1 → Batch 1 (Same Thread)", batches[1]?.fu1_sent == 1],
+            ["Fri", "Follow-up #1 → Batch 2 (Same Thread)", batches[2]?.fu1_sent == 1],
+            ["Sat", "Follow-up #1 → Batch 3 (Same Thread)", batches[3]?.fu1_sent == 1],
+            ["Sun", "OFF (Rest Day)", false, true],
+          ]
+        },
+        {
+          title: "Week 2 · +150 Leads (300 Total) + FU1",
+          rows: [
+            ["Mon", "Batch 4: 50 New Leads (Email #1)", batches[4]?.email1_sent == 1],
+            ["Tue", "Batch 5: 50 New Leads (Email #1)", batches[5]?.email1_sent == 1],
+            ["Wed", "Batch 6: 50 New Leads (Email #1)", batches[6]?.email1_sent == 1],
+            ["Thu", "Follow-up #1 → Batch 4 (Same Thread)", batches[4]?.fu1_sent == 1],
+            ["Fri", "Follow-up #1 → Batch 5 (Same Thread)", batches[5]?.fu1_sent == 1],
+            ["Sat", "Follow-up #1 → Batch 6 (Same Thread)", batches[6]?.fu1_sent == 1],
+            ["Sun", "OFF (Rest Day)", false, true],
+          ]
+        },
+        {
+          title: "Week 3 · Follow-up #2 (All 300 Leads)",
+          rows: [
+            ["Mon", "Follow-up #2 → Batch 1 (W1 Mon)", batches[1]?.fu2_sent == 1],
+            ["Tue", "Follow-up #2 → Batch 2 (W1 Tue)", batches[2]?.fu2_sent == 1],
+            ["Wed", "Follow-up #2 → Batch 3 (W1 Wed)", batches[3]?.fu2_sent == 1],
+            ["Thu", "Follow-up #2 → Batch 4 (W2 Mon)", batches[4]?.fu2_sent == 1],
+            ["Fri", "Follow-up #2 → Batch 5 (W2 Tue)", batches[5]?.fu2_sent == 1],
+            ["Sat", "Follow-up #2 → Batch 6 (W2 Wed)", batches[6]?.fu2_sent == 1],
+            ["Sun", "OFF (Rest Day)", false, true],
+          ]
+        }
+      ];
+
+      document.getElementById("week-grid").innerHTML = weeks.map(w => `
+        <div class="week-col">
+          <h3>${w.title}</h3>
+          ${w.rows.map(([day, desc, done, isOff]) => `
+            <div class="day-row ${isOff ? 'off' : ''}">
+              <span><strong>${day}</strong> · ${desc}</span>
+              ${isOff ? '<span class="badge b-muted">OFF</span>' : statusBadge(done)}
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      const leads = CRM.leads || [];
+      document.getElementById("mb-grid").innerHTML = MAILBOXES.map(mb => {
+        const mine = leads.filter(l => Number(l.mailbox_assigned) === mb.id);
+        const sentToday = mine.filter(l => l.email_1_sent_at).length;
+        const pct = Math.min(100, Math.round((mine.length / 60) * 100));
+        return `
+          <div class="mb-card">
+            <div style="display:flex;justify-content:space-between"><strong>MB${mb.id}</strong><span class="badge b-purple">${mb.role}</span></div>
+            <div style="color:var(--muted);font-size:12px;margin:4px 0">${mb.email}</div>
+            <div>Assigned: <strong>${mine.length}</strong> / 60 · Email #1: <strong>${sentToday}</strong></div>
+            <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLeads() {
+      const q = document.getElementById("f-search").value.toLowerCase();
+      const tier = document.getElementById("f-tier").value;
+      const niche = document.getElementById("f-niche").value;
+      const region = document.getElementById("f-region").value;
+      const status = document.getElementById("f-status").value;
+
+      const filtered = (CRM.leads || []).filter(l => {
+        if (tier && l.signal_tier !== tier) return false;
+        if (niche && l.niche !== niche) return false;
+        if (region && l.region !== region) return false;
+        if (status && l.status !== status) return false;
+        if (q) {
+          const hay = `${l.full_name} ${l.email} ${l.company_name} ${l.title}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById("leads-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:28px">No leads match current filters yet.</td></tr>`;
+        return;
+      }
+      const statuses = ["New","Emailed","Follow-up 1","Follow-up 2","Replied","Bounced","Unsubscribed","Closed"];
+      tbody.innerHTML = filtered.map(l => {
+        const tierCls = l.signal_tier === "HOT" ? "b-hot" : (l.signal_tier === "WARM" ? "b-warm" : "b-cold");
+        const statusCell = IS_LIVE
+          ? `<select onchange="updateLeadStatus('${esc(l.email)}', this.value)">${statuses.map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join("")}</select>`
+          : `<span class="badge b-purple">${esc(l.status)}</span>`;
+        return `
+          <tr>
+            <td>B${l.batch_number}</td>
+            <td><span class="badge ${tierCls}">${esc(l.signal_tier)}</span></td>
+            <td><strong>${esc(l.full_name)}</strong><br><small style="color:var(--muted)">${esc(l.title)} · ${esc(l.email)}</small></td>
+            <td><strong>${esc(l.company_name)}</strong><br><small style="color:var(--muted)">${esc(l.niche)}</small></td>
+            <td>${esc(l.region)}<br><small style="color:var(--muted)">${esc(l.timezone)}</small></td>
+            <td>MB${l.mailbox_assigned}</td>
+            <td>${statusCell}</td>
+            <td><small>${esc(l.next_action)}</small></td>
+            <td>
+              <small>
+                E1: ${l.email_1_sent_at ? '✅' : '⏳'} ·
+                FU1: ${l.fu1_sent_at ? '✅' : '⏳'} ·
+                FU2: ${l.fu2_sent_at ? '✅' : '⏳'}
+              </small>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCompanies() {
+      const tbody = document.getElementById("companies-tbody");
+      const list = CRM.companies || [];
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px">No companies yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(c => {
+        const tierCls = c.signal_tier === "HOT" ? "b-hot" : (c.signal_tier === "WARM" ? "b-warm" : "b-cold");
+        let sigs = [];
+        try { sigs = JSON.parse(c.signals_json || "[]"); } catch(e){}
+        return `
+          <tr>
+            <td><strong>${esc(c.name)}</strong><br><small style="color:var(--muted)">${esc(c.domain)}</small></td>
+            <td>${esc(c.niche)}</td>
+            <td>${esc(c.region)}<br><small style="color:var(--muted)">${esc(c.timezone)}</small></td>
+            <td><span class="badge ${tierCls}">${esc(c.signal_tier)} (${c.signal_count})</span><br><small style="color:var(--muted)">${esc(sigs.join(", "))}</small></td>
+            <td><small>${esc(c.workflow_pain_point || "—")}</small></td>
+            <td><small>${esc(c.recommended_ai_solution || "—")}</small></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderDeals() {
+      const stages = ["Prospecting", "Contacted", "Replied", "Discovery Call", "Proposal", "Won"];
+      const deals = CRM.deals || [];
+      document.getElementById("deals-kanban").innerHTML = stages.map(stage => {
+        const items = deals.filter(d => d.stage === stage);
+        return `
+          <div class="kanban-col">
+            <h4><span>${stage}</span><span>${items.length}</span></h4>
+            ${items.map(d => `
+              <div class="deal-card">
+                <strong>${esc(d.company_name)}</strong>
+                <div style="color:var(--muted);margin:4px 0">${esc(d.contact_name)} · $${Number(d.value_usd||0).toLocaleString()}</div>
+                ${IS_LIVE ? `<select style="width:100%;margin-top:6px" onchange="updateDealStage(${d.id}, this.value)">${stages.concat(["Lost"]).map(s => `<option ${s === d.stage ? 'selected' : ''}>${s}</option>`).join("")}</select>` : ""}
+              </div>
+            `).join("") || `<div style="color:var(--muted);font-size:12px">No deals</div>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderActivity() {
+      const tbody = document.getElementById("activity-tbody");
+      const tps = CRM.touchpoints || [];
+      if (!tps.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px">No email activity logged yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = tps.map(t => `
+        <tr>
+          <td><small>${esc(t.created_at)}</small></td>
+          <td><span class="badge b-purple">${esc(t.touchpoint_type)}</span></td>
+          <td>${t.mailbox_num ? "MB" + t.mailbox_num : "—"}</td>
+          <td><strong>${esc(t.contact_name)}</strong><br><small style="color:var(--muted)">${esc(t.company_name)}</small></td>
+          <td><small>${esc(t.subject)}</small></td>
+          <td><small style="color:var(--muted)">${esc(t.message_id || "—")}</small></td>
+          <td><span class="badge ${t.status === 'sent' || t.status === 'received' ? 'b-green' : 'b-hot'}">${esc(t.status)}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderStrategy();
+      renderLeads();
+      renderCompanies();
+      renderDeals();
+      renderActivity();
+    }
+
+    function openAddLeadModal() {
+      if (!IS_LIVE) {
+        alert("Start the CRM web server to add/edit leads in the browser:\nruby /Users/singhrishhhhh/.gemini/antigravity/scratch/cold-email-outreach/crm/server.rb");
+        return;
+      }
+      document.getElementById("add-lead-dialog").showModal();
+    }
+
+    async function submitNewLead(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd.entries());
+      data.timezone = REGION_TZ[data.region] || "Asia/Dubai";
+      const res = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (res.ok) {
+        e.target.reset();
+        document.getElementById("add-lead-dialog").close();
+        refreshData();
+      } else {
+        alert("Failed to save lead");
+      }
+    }
+
+    async function updateLeadStatus(email, status) {
+      await fetch("/api/leads/update", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, status }) });
+      refreshData();
+    }
+
+    async function updateDealStage(id, stage) {
+      await fetch("/api/deals/update", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, stage }) });
+      refreshData();
+    }
+
+    function downloadCsv() {
+      if (IS_LIVE) { window.location.href = "/api/export.csv"; return; }
+      alert("Run `ruby scripts/crm_cli.rb export` or start the live CRM server to download CSV.");
+    }
+
+    refreshData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Subject: {{company}} {{workflow_topic}} + quick idea
+
+{{first_name}},
+
+{{signal_or_call_hook}}
+
+Most mid-sized firms in {{city}} lose billable hours to **{{workflow_problem}}**, while AI-ready firms **{{competitor_edge}}**.
+
+We analyze {{company}}'s workflow first and deploy a private AI solution tailored to your practice: **{{tailored_ai_offer}}**.
+
+Open to a **12-min look this week**?

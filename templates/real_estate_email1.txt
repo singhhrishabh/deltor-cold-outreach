@@ -1,0 +1,11 @@
+Subject: {{company}}'s {{workflow_topic}} vs local peers
+
+{{first_name}},
+
+{{signal_or_call_hook}}
+
+Most {{city}} agencies lose deals because **{{workflow_problem}}**, while faster competitors **{{competitor_edge}}**.
+
+We audit {{company}}'s workflow first, then plug a custom AI fix into your CRM: **{{tailored_ai_offer}}**.
+
+Worth a **12-min call this week**?

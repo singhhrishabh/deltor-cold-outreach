@@ -1,0 +1,15 @@
+[Unit]
+Description=Deltor AI Cold Outreach CRM Web Dashboard
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cold-email-outreach
+ExecStart=/usr/bin/ruby /opt/cold-email-outreach/crm/server.rb 8787
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/cold-email-outreach/outreach/crm_server.log
+StandardError=append:/opt/cold-email-outreach/outreach/crm_server.log
+
+[Install]
+WantedBy=multi-user.target

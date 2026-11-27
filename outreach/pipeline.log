@@ -1,0 +1,29 @@
+[2026-11-27 20:51:25 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-11-27 20:53:41 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF FAIL | DKIM FAIL | DMARC FAIL for deltoraihq.com
+[2026-11-27 20:53:41 UTC] [PRE-FLIGHT] [PF-1] ERROR     DNS check failed for deltoraihq.com — HALTED.
+[2026-11-27 20:53:59 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-11-27 20:53:59 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-11-27 20:53:59 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-11-27 20:59:16 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-11-27 20:59:48 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-11-27 20:59:48 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-11-27 20:59:48 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-11-27 21:09:18 UTC] [PHASE-2] [STEP-10] WARN      [MB-1] -> rishsingh286@gmail.com FAILED: getaddrinfo: nodename nor servname provided, or not known
+[2026-11-27 21:09:52 UTC] [PHASE-2] [STEP-10] WARN      [MB-1] -> rishsingh286@gmail.com FAILED: wrong argument type Integer (expected OpenSSL/SSL/CTX)
+[2026-11-27 21:11:42 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Approval Sample — RE & Law Firm Cold Outreach" | Status: sent
+[2026-11-27 21:11:42 UTC] [PHASE-2] [STEP-9] GATE      Sample sent to rishsingh286@gmail.com (<1795813898.83a0ba2418f0b9dd@deltoraihq.com>). Awaiting reply ('yes' to launch or feedback to rewrite).
+[2026-11-27 21:12:08 UTC] [PHASE-2] [STEP-9] ERROR     [MB-1] IMAP error:  You are yet to enable IMAP for your account. Please contact your administrator (Failure)
+[2026-11-27 21:43:07 UTC] [PHASE-2] [STEP-9] GATE      Feedback received from rishsingh286@gmail.com: Make email more wordy
+[2026-11-27 21:45:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Approval Sample v2 — RE & Law Firm Cold Outreach" | Status: sent
+[2026-11-27 21:45:43 UTC] [PHASE-2] [STEP-9] GATE      Sample sent to rishsingh286@gmail.com (<1795815938.273ad87749270563@deltoraihq.com>). Awaiting reply ('yes' to launch or feedback to rewrite).
+[2026-11-27 21:47:30 UTC] [PHASE-2] [STEP-9] GATE      Feedback received from rishsingh286@gmail.com: Make some characters bold which highlight some information
+[2026-11-27 21:48:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Approval Sample v3 — RE & Law Firm Cold Outreach" | Status: sent
+[2026-11-27 21:48:41 UTC] [PHASE-2] [STEP-9] GATE      Sample sent to rishsingh286@gmail.com (<1795816116.68b93660d1e93da7@deltoraihq.com>). Awaiting reply ('yes' to launch or feedback to rewrite).
+[2026-11-27 21:50:45 UTC] [PHASE-2] [STEP-9] GATE      Feedback received from rishsingh286@gmail.com: It's too wordy make is simple easy concise and punchy acc to alex hormozi's
+outreach template and different mail or thing
+[2026-11-27 21:51:37 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Approval Sample v4 — RE & Law Firm Cold Outreach" | Status: sent
+[2026-11-27 21:51:37 UTC] [PHASE-2] [STEP-9] GATE      Sample sent to rishsingh286@gmail.com (<1795816292.f791ccd59d324940@deltoraihq.com>). Awaiting reply ('yes' to launch or feedback to rewrite).
+[2026-11-27 21:53:02 UTC] [PHASE-2] [STEP-9] RESUME    User replied 'Yes' from rishsingh286@gmail.com — APPROVED to launch campaign!
+[2026-11-27 21:59:09 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-11-27 21:59:09 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-11-27 21:59:09 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.

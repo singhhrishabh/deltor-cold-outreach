@@ -1,0 +1,5 @@
+# Secrets & local-only temp files (NEVER commit .env!)
+.env
+*.tmp
+.DS_Store
+/tmp/

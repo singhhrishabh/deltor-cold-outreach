@@ -1,0 +1,113 @@
+name: Deltor Cold Email Outreach (24/7 Free Cloud)
+
+on:
+  schedule:
+    # Mon-Sat at recipient 9:00 AM local windows:
+    - cron: "0 5 * * 1-6"   # MENA (9:00 AM Asia/Dubai)
+    - cron: "0 9 * * 1-6"   # UK (9:00 AM Europe/London)
+    - cron: "0 14 * * 1-6"  # US_EAST (9:00 AM America/New_York)
+    - cron: "0 17 * * 1-6"  # US_WEST (9:00 AM America/Los_Angeles)
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Region to run (ALL, MENA, UK, US_EAST, US_WEST)"
+        required: true
+        default: "ALL"
+      dry_run:
+        description: "Dry run only (true/false)"
+        required: true
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  outreach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout private outreach repo
+        uses: actions/checkout@v4
+
+      - name: Install Ruby & SQLite3 tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ruby sqlite3 dnsutils
+
+      - name: Build runtime .env from GitHub Secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAILBOX_1_PASSWORD: ${{ secrets.MAILBOX_1_PASSWORD }}
+          MAILBOX_2_PASSWORD: ${{ secrets.MAILBOX_2_PASSWORD }}
+          MAILBOX_3_PASSWORD: ${{ secrets.MAILBOX_3_PASSWORD }}
+          MAILBOX_4_PASSWORD: ${{ secrets.MAILBOX_4_PASSWORD }}
+          MAILBOX_5_PASSWORD: ${{ secrets.MAILBOX_5_PASSWORD }}
+          APPROVAL_GMAIL_APP_PASSWORD: ${{ secrets.APPROVAL_GMAIL_APP_PASSWORD }}
+        run: |
+          cat > .env <<EOF
+          SMTP_HOST=smtp.zoho.com
+          SMTP_PORT=465
+          IMAP_HOST=imap.zoho.com
+          IMAP_PORT=993
+          MAILBOX_1_EMAIL=rishabh@deltoraihq.com
+          MAILBOX_1_PASSWORD=${MAILBOX_1_PASSWORD}
+          MAILBOX_1_SENDER_NAME=Rishabh Singh
+          MAILBOX_2_EMAIL=rishabh.singh@deltoraihq.com
+          MAILBOX_2_PASSWORD=${MAILBOX_2_PASSWORD}
+          MAILBOX_2_SENDER_NAME=Rishabh Singh
+          MAILBOX_3_EMAIL=s.rishabh@deltoraihq.com
+          MAILBOX_3_PASSWORD=${MAILBOX_3_PASSWORD}
+          MAILBOX_3_SENDER_NAME=Rishabh Singh
+          MAILBOX_4_EMAIL=singh@deltoraihq.com
+          MAILBOX_4_PASSWORD=${MAILBOX_4_PASSWORD}
+          MAILBOX_4_SENDER_NAME=Rishabh Singh
+          MAILBOX_5_EMAIL=rishabh.s@deltoraihq.com
+          MAILBOX_5_PASSWORD=${MAILBOX_5_PASSWORD}
+          MAILBOX_5_SENDER_NAME=Rishabh Singh
+          APPROVAL_GMAIL=rishsingh286@gmail.com
+          APPROVAL_GMAIL_APP_PASSWORD=${APPROVAL_GMAIL_APP_PASSWORD}
+          GMAIL_IMAP_HOST=imap.gmail.com
+          GMAIL_IMAP_PORT=993
+          SENDER_TITLE=Presales Specialist
+          SENDER_COMPANY=Deltor AI
+          SENDER_PHONE=+971 567765297
+          SENDER_WEBSITE=www.deltorai.com
+          GEMINI_API_KEY=${GEMINI_API_KEY}
+          EOF
+
+      - name: Determine region for this trigger
+        id: reg
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "region=${{ github.event.inputs.region }}" >> "$GITHUB_OUTPUT"
+          else
+            case "${{ github.event.schedule }}" in
+              "0 5 * * 1-6")  echo "region=MENA" >> "$GITHUB_OUTPUT" ;;
+              "0 9 * * 1-6")  echo "region=UK" >> "$GITHUB_OUTPUT" ;;
+              "0 14 * * 1-6") echo "region=US_EAST" >> "$GITHUB_OUTPUT" ;;
+              "0 17 * * 1-6") echo "region=US_WEST" >> "$GITHUB_OUTPUT" ;;
+              *)              echo "region=ALL" >> "$GITHUB_OUTPUT" ;;
+            esac
+          fi
+
+      - name: Run autonomous outreach pipeline
+        run: |
+          ARGS="--no-wait"
+          if [ "${{ steps.reg.outputs.region }}" != "ALL" ]; then
+            ARGS="$ARGS --region ${{ steps.reg.outputs.region }}"
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          ruby scripts/autonomous_runner.rb $ARGS
+
+      - name: Persist CRM database, CSVs & logs to private repo
+        run: |
+          rm -f .env
+          git config user.name "Deltor Outreach Bot"
+          git config user.email "rishabh@deltoraihq.com"
+          git add crm/outreach_crm.db crm/data.js outreach/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update CRM & outreach state (${{ steps.reg.outputs.region }})"
+            git push
+          fi
