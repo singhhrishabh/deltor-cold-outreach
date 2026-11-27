@@ -8,6 +8,9 @@
 
 require "json"
 require "net/http"
+require "net/smtp"
+require "net/imap"
+require "openssl"
 require "uri"
 require "open3"
 require "optparse"
@@ -322,11 +325,51 @@ unless appr["status"] == "APPROVED"
   exit 0
 end
 
+def verify_live_connections!(env)
+  api_key = env["GEMINI_API_KEY"].to_s.strip
+  abort("GEMINI_API_KEY missing in .env") if api_key.empty?
+  uri = URI("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash?key=#{api_key}")
+  http = Net::HTTP.new(uri.host, uri.port)
+  http.use_ssl = true
+  http.read_timeout = 20
+  res = http.get(uri.request_uri)
+  abort("Gemini API check failed (HTTP #{res.code})") unless res.is_a?(Net::HTTPSuccess)
+
+  gmail_user = env["APPROVAL_GMAIL"] || "rishsingh286@gmail.com"
+  gmail_pass = env["APPROVAL_GMAIL_APP_PASSWORD"].to_s
+  abort("APPROVAL_GMAIL_APP_PASSWORD missing in .env") if gmail_pass.empty?
+  imap = Net::IMAP.new(env["GMAIL_IMAP_HOST"] || "imap.gmail.com", port: (env["GMAIL_IMAP_PORT"] || "993").to_i, ssl: true)
+  imap.login(gmail_user, gmail_pass)
+  imap.logout
+  imap.disconnect
+
+  smtp_host = env["SMTP_HOST"] || "smtp.zoho.com"
+  smtp_port = (env["SMTP_PORT"] || "465").to_i
+  (1..5).each do |mb|
+    email = env["MAILBOX_#{mb}_EMAIL"].to_s
+    pass  = env["MAILBOX_#{mb}_PASSWORD"].to_s
+    abort("MAILBOX_#{mb}_PASSWORD missing in .env") if pass.empty?
+    domain = email.split("@").last
+    ctx = OpenSSL::SSL::SSLContext.new
+    ctx.verify_mode = OpenSSL::SSL::VERIFY_PEER
+    smtp = Net::SMTP.new(smtp_host, smtp_port)
+    smtp.enable_tls(ctx)
+    smtp.open_timeout = 20
+    smtp.read_timeout = 20
+    smtp.start(domain, email, pass, :login) { |_s| }
+  end
+
+  log_line("PREFLIGHT", "AUTH", "OK", "Verified Gemini API + Gmail IMAP + 5/5 Zoho SMTP logins (0 emails sent).")
+end
+
 today_out, _, _ = run_cmd("ruby", STATE_MGR, "today")
 today = JSON.parse(today_out)
 action = (today["actions"] || []).first || {}
 puts JSON.pretty_generate(today.merge(region_filter: opts[:region] || "ALL"))
-exit 0 if opts[:dry_run]
+if opts[:dry_run]
+  verify_live_connections!(env)
+  exit 0
+end
 
 day_finished = false
 case action["type"]
