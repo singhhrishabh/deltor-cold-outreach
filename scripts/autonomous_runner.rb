@@ -34,6 +34,8 @@ REGION_WINDOWS_UTC = {
   "US_WEST" => 17  # 9:00 AM America/Los_Angeles (UTC-8)
 }.freeze
 
+DAILY_SEND_CAP_PER_MAILBOX = 45  # Safety margin below Zoho's 50/day limit
+
 def load_env
   env = {}
   return env unless File.exist?(ENV_PATH)
@@ -65,7 +67,24 @@ def query_db(sql)
   out.strip.empty? ? [] : JSON.parse(out)
 end
 
-def gemini_generate(api_key, prompt, model: "gemini-3.8-flash", use_search: false)
+# Fix #12: Shared SQL string escaping helper
+def sql_str(val)
+  return "NULL" if val.nil?
+  "'#{val.to_s.gsub("'", "''")}'"
+end
+
+# Fix #11: Truncate log to prevent unbounded growth
+def truncate_log(max_lines = 500)
+  return unless File.exist?(LOG_PATH)
+  lines = File.readlines(LOG_PATH)
+  if lines.size > max_lines
+    File.write(LOG_PATH, lines.last(max_lines).join)
+    log_line("SYSTEM", "LOG", "INFO", "Truncated pipeline.log from #{lines.size} to #{max_lines} lines.")
+  end
+end
+
+# Fix #4: Gemini API with exponential backoff retry
+def gemini_generate(api_key, prompt, model: "gemini-3.8-flash", use_search: false, retries: 3)
   uri = URI("https://generativelanguage.googleapis.com/v1beta/models/#{model}:generateContent?key=#{api_key}")
   body = {
     contents: [{ parts: [{ text: prompt }] }],
@@ -73,18 +92,30 @@ def gemini_generate(api_key, prompt, model: "gemini-3.8-flash", use_search: fals
   }
   body[:tools] = [{ google_search: {} }] if use_search
 
-  http = Net::HTTP.new(uri.host, uri.port)
-  http.use_ssl = true
-  http.read_timeout = 120
+  attempt = 0
+  begin
+    attempt += 1
+    http = Net::HTTP.new(uri.host, uri.port)
+    http.use_ssl = true
+    http.read_timeout = 120
 
-  req = Net::HTTP::Post.new(uri.request_uri, "Content-Type" => "application/json")
-  req.body = JSON.generate(body)
-  res = http.request(req)
-  raise "Gemini API HTTP #{res.code}: #{res.body[0..300]}" unless res.is_a?(Net::HTTPSuccess)
+    req = Net::HTTP::Post.new(uri.request_uri, "Content-Type" => "application/json")
+    req.body = JSON.generate(body)
+    res = http.request(req)
+    raise "Gemini API HTTP #{res.code}: #{res.body[0..300]}" unless res.is_a?(Net::HTTPSuccess)
 
-  parsed = JSON.parse(res.body)
-  text = parsed.dig("candidates", 0, "content", "parts")&.map { |p| p["text"] }&.join("\n").to_s
-  text.sub(/\A\s*```(?:json)?\s*/i, "").sub(/\s*```\s*\z/, "").strip
+    parsed = JSON.parse(res.body)
+    text = parsed.dig("candidates", 0, "content", "parts")&.map { |p| p["text"] }&.join("\n").to_s
+    text.sub(/\A\s*```(?:json)?\s*/i, "").sub(/\s*```\s*\z/, "").strip
+  rescue => e
+    if attempt < retries
+      delay = 5 * (2 ** (attempt - 1))  # 5s, 10s, 20s
+      log_line("GEMINI", "RETRY", "WARN", "Attempt #{attempt}/#{retries} failed: #{e.message[0..120]}. Retrying in #{delay}s...")
+      sleep(delay)
+      retry
+    end
+    raise
+  end
 end
 
 def valid_mx?(email)
@@ -129,6 +160,11 @@ def check_bounce_kill_switch(env)
   [55, 75]
 end
 
+# Fix #6: Check per-mailbox daily send count
+def mailbox_daily_count(mb)
+  query_db("SELECT COUNT(*) AS c FROM touchpoints WHERE mailbox_num=#{mb} AND status='sent' AND created_at >= date('now');").first["c"].to_i
+end
+
 def ensure_today_batch_researched(batch_num, env)
   existing_batch = query_db("SELECT * FROM batches WHERE batch_number = #{batch_num};").first
   if existing_batch
@@ -158,8 +194,20 @@ def ensure_today_batch_researched(batch_num, env)
     recommended_ai_solution, email_subject, email_body
   PROMPT
 
+  # Fix #3: Gemini JSON parse with retry on bad output
   raw_json = gemini_generate(api_key, research_prompt, use_search: true)
-  leads = JSON.parse(raw_json)
+  leads = begin
+    JSON.parse(raw_json)
+  rescue JSON::ParserError => e
+    log_line("PHASE-1", "STEP-5", "WARN", "Gemini returned invalid JSON (#{e.message[0..80]}). Retrying with stricter prompt...")
+    raw_json = gemini_generate(api_key, "#{research_prompt}\n\nIMPORTANT: Return ONLY a valid JSON array. No markdown, no commentary, no code fences. Start with [ and end with ].", use_search: true)
+    begin
+      JSON.parse(raw_json)
+    rescue JSON::ParserError
+      abort("Gemini returned invalid JSON twice. Raw output (first 500 chars): #{raw_json[0..500]}")
+    end
+  end
+
   leads.each do |l|
     r = l["region"].to_s.upcase.gsub(/[\s-]+/, "_")
     l["region"] = case r
@@ -187,15 +235,37 @@ def ensure_today_batch_researched(batch_num, env)
   abort("CRM import failed: #{imp_err}") unless imp_ok
   log_line("PHASE-1", "STEP-8", "DONE", "Imported Batch #{batch_num} to SQLite CRM: #{imp_out.strip}")
 
-  # Persist generated Email #1 drafts onto leads in DB for region-split dispatch
+  # Fix #12: Use sql_str() instead of raw string interpolation
   sorted.each do |l|
-    email = l["email"].to_s.strip.downcase.gsub("'", "''")
-    subj  = l["email_subject"].to_s.gsub("'", "''")
-    body  = l["email_body"].to_s.gsub("'", "''")
-    Open3.capture3("sqlite3", DB_PATH, stdin_data: "UPDATE leads SET email_1_subject='#{subj}', email_1_body='#{body}' WHERE email='#{email}';")
+    email_q = sql_str(l["email"].to_s.strip.downcase)
+    subj_q  = sql_str(l["email_subject"].to_s)
+    body_q  = sql_str(l["email_body"].to_s)
+    Open3.capture3("sqlite3", DB_PATH, stdin_data: "UPDATE leads SET email_1_subject=#{subj_q}, email_1_body=#{body_q} WHERE email=#{email_q};")
   end
 end
 
+# Fix #4: Retry only transient SMTP failures; distinguish permanent 5xx bounces and auth errors
+def send_email_with_retry(cmd_args, recipient_email, retries: 2)
+  last_status = "failed"
+  retries.times do |attempt|
+    out, _err, ok = run_cmd(*cmd_args)
+    return "sent" if ok
+
+    parsed = JSON.parse(out) rescue {}
+    last_status = parsed["status"].to_s.empty? ? "failed" : parsed["status"].to_s
+    break if %w[bounce auth_error].include?(last_status)
+
+    if attempt < retries - 1
+      log_line("PHASE-2", "STEP-10", "WARN", "SMTP attempt #{attempt + 1} failed (#{last_status}) for #{recipient_email}. Retrying in 10s...")
+      sleep(10)
+    end
+  end
+  last_status
+end
+
+# Fix #8: Bounce check per-region, not per-lead
+# Fix #4: SMTP retry before recording permanent bounce
+# Fix #6: Per-mailbox daily send cap
 def execute_new_leads(action, env, opts)
   batch_num = action["batch_number"].to_i
   ensure_today_batch_researched(batch_num, env)
@@ -213,26 +283,40 @@ def execute_new_leads(action, env, opts)
     next if region_leads.empty?
     wait_for_region_window(region, opts[:respect_tz])
 
+    # Fix #8: Check bounce rate once per region, not per lead
+    jmin, jmax = check_bounce_kill_switch(env)
+
     region_leads.each_with_index do |lead, i|
-      jmin, jmax = check_bounce_kill_switch(env)
+      mb = lead["mailbox_assigned"].to_i
+
+      # Fix #6: Per-mailbox daily send cap
+      if mailbox_daily_count(mb) >= DAILY_SEND_CAP_PER_MAILBOX
+        log_line("PHASE-2", "STEP-10", "WARN", "[MB-#{mb}] Daily send cap (#{DAILY_SEND_CAP_PER_MAILBOX}) reached. Skipping #{lead['email']}.")
+        next
+      end
+
       tmp = Tempfile.new(["email1", ".txt"])
       tmp.write(lead["email_1_body"].to_s)
       tmp.close
 
-      mb = lead["mailbox_assigned"].to_i
       sleep(mb * 12) if i == 0 && opts[:respect_tz]
-      _out, _err, ok = run_cmd(
+
+      send_status = send_email_with_retry([
         "ruby", EMAIL_OPS, "send",
         "--mb", mb.to_s,
         "--to", lead["email"],
         "--subject", lead["email_1_subject"].to_s,
         "--body-file", tmp.path,
         "--touchpoint", "email1"
-      )
+      ], lead["email"])
       tmp.unlink
 
-      unless ok
-        run_cmd("ruby", CRM_CLI, "record-bounce", "--email", lead["email"], "--reason", "SMTP send failure")
+      if send_status == "bounce"
+        run_cmd("ruby", CRM_CLI, "record-bounce", "--email", lead["email"], "--reason", "Permanent 5xx SMTP bounce")
+      elsif send_status == "auth_error"
+        log_line("PHASE-2", "STEP-10", "ERROR", "[MB-#{mb}] SMTP auth error; leaving #{lead['email']} as New for retry.")
+      elsif send_status != "sent"
+        log_line("PHASE-2", "STEP-10", "WARN", "Transient SMTP failure for #{lead['email']}; leaving as New for retry.")
       end
       sleep(rand(jmin..jmax)) if i < region_leads.size - 1
     end
@@ -247,10 +331,30 @@ def execute_new_leads(action, env, opts)
   false
 end
 
+# Fix #1: Check Gmail IMAP for prospect replies and update CRM before follow-ups
+def check_all_replies(env)
+  log_line("PHASE-2", "REPLY-CHECK", "START", "Checking Gmail IMAP for prospect replies before follow-up dispatch...")
+  out, _err, ok = run_cmd("ruby", EMAIL_OPS, "check-replies", "--sync-crm")
+  if ok
+    result = JSON.parse(out) rescue {}
+    count = result["count"].to_i
+    if count > 0
+      log_line("PHASE-2", "REPLY-CHECK", "DONE", "Found #{count} reply messages. CRM updated — replied leads excluded from follow-ups.")
+    else
+      log_line("PHASE-2", "REPLY-CHECK", "DONE", "No new replies found.")
+    end
+  else
+    log_line("PHASE-2", "REPLY-CHECK", "WARN", "Reply check failed (IMAP error). Proceeding with follow-ups.")
+  end
+end
+
+# Fix #8, #4, #6, #13, #16: Per-region bounce check + SMTP retry + daily cap + template fallback + region filter
 def execute_followup(action, fu_num, env, opts)
   batch_num = action["batch_number"].to_i
   api_key = env["GEMINI_API_KEY"].to_s.strip
-  out, err, ok = run_cmd("ruby", CRM_CLI, "due-followups", "--fu", fu_num.to_s, "--batch", batch_num.to_s)
+  due_cmd = ["ruby", CRM_CLI, "due-followups", "--fu", fu_num.to_s, "--batch", batch_num.to_s]
+  due_cmd += ["--region", opts[:region]] if opts[:region]
+  out, err, ok = run_cmd(*due_cmd)
   abort("due-followups failed: #{err}") unless ok
 
   due = JSON.parse(out)["leads"] || []
@@ -262,8 +366,19 @@ def execute_followup(action, fu_num, env, opts)
     log_line("PHASE-2", "STEP-10", "START", "Follow-up ##{fu_num} Batch #{batch_num} (#{region}): #{region_leads.size} pending leads.")
     wait_for_region_window(region, opts[:respect_tz])
 
+    # Fix #8: Check bounce rate once per region
+    jmin, jmax = check_bounce_kill_switch(env)
+
     region_leads.each_with_index do |lead, i|
-      jmin, jmax = check_bounce_kill_switch(env)
+      mb = lead["mailbox_assigned"].to_i
+
+      # Fix #6: Per-mailbox daily send cap
+      if mailbox_daily_count(mb) >= DAILY_SEND_CAP_PER_MAILBOX
+        log_line("PHASE-2", "STEP-10", "WARN", "[MB-#{mb}] Daily cap (#{DAILY_SEND_CAP_PER_MAILBOX}) reached. Skipping FU#{fu_num} for #{lead['email']}.")
+        next
+      end
+
+      # Fix #13: Template-based fallback when Gemini unavailable
       fu_text = if !api_key.empty?
                   gemini_generate(api_key, <<~P)
                     Write a 35-50 word Alex Hormozi follow-up ##{fu_num} email for #{lead['first_name']} at #{lead['company_name']} (#{lead['niche']}).
@@ -272,9 +387,18 @@ def execute_followup(action, fu_num, env, opts)
                     Use **bold** on 2 key phrases. No subject line, no signature.
                   P
                 else
-                  fu_num == 1 ?
-                    "#{lead['first_name']},\n\nQuick follow-up—we cut manual turnaround by **70% in 14 days** for a similar firm. Worth **12 minutes this week**?" :
-                    "#{lead['first_name']},\n\nLast note—we only take **2 new pilot partners this month** with **guaranteed ROI**. Happy to leave it here if timing is off."
+                  template_file = File.join(ROOT_DIR, "templates", "followup_#{fu_num}.txt")
+                  if File.exist?(template_file)
+                    File.read(template_file)
+                      .gsub("{{first_name}}", lead["first_name"].to_s)
+                      .gsub("{{company}}", lead["company_name"].to_s)
+                      .gsub("{{niche_label}}", lead["niche"].to_s.gsub("_", " "))
+                      .gsub("{{ai_solution_name}}", lead["recommended_ai_solution"].to_s)
+                  else
+                    fu_num == 1 ?
+                      "#{lead['first_name']},\n\nQuick follow-up—we cut manual turnaround by **70% in 14 days** for a similar firm. Worth **12 minutes this week**?" :
+                      "#{lead['first_name']},\n\nLast note—we only take **2 new pilot partners this month** with **guaranteed ROI**. Happy to leave it here if timing is off."
+                  end
                 end
 
       tmp = Tempfile.new(["fu", ".txt"])
@@ -288,9 +412,9 @@ def execute_followup(action, fu_num, env, opts)
       in_reply = fu_num == 1 ? lead["email_1_message_id"] : (lead["fu1_message_id"] || lead["email_1_message_id"])
       refs = [lead["email_1_message_id"], lead["fu1_message_id"]].compact.reject(&:empty?).join(" ")
 
-      run_cmd(
+      send_status = send_email_with_retry([
         "ruby", EMAIL_OPS, "reply",
-        "--mb", lead["mailbox_assigned"].to_s,
+        "--mb", mb.to_s,
         "--to", lead["email"],
         "--subject", lead["email_1_subject"].to_s,
         "--body-file", tmp.path,
@@ -299,9 +423,16 @@ def execute_followup(action, fu_num, env, opts)
         "--quote-file", qtmp.path,
         "--quote-date", lead["email_1_sent_at"].to_s,
         "--touchpoint", "fu#{fu_num}"
-      )
+      ], lead["email"])
       tmp.unlink
       qtmp.unlink
+
+      if send_status == "bounce"
+        run_cmd("ruby", CRM_CLI, "record-bounce", "--email", lead["email"], "--reason", "Permanent 5xx SMTP bounce during FU#{fu_num}")
+      elsif send_status != "sent"
+        log_line("PHASE-2", "STEP-10", "WARN", "FU#{fu_num} send #{send_status} for #{lead['email']}; will retry next run.")
+      end
+
       sleep(rand(jmin..jmax)) if i < region_leads.size - 1
     end
   end
@@ -325,6 +456,9 @@ end.parse!(ARGV)
 
 env = load_env
 run_cmd("ruby", CRM_CLI, "init")
+
+# Fix #11: Truncate log at start of each run
+truncate_log
 
 dns_out, _err, dns_ok = run_cmd("ruby", DNS_CHECK, "deltoraihq.com")
 abort("DNS Pre-Flight failed:\n#{dns_out}") unless dns_ok
@@ -383,15 +517,24 @@ if opts[:dry_run]
 end
 
 day_finished = false
-case action["type"]
-when "NEW_LEADS"
-  day_finished = execute_new_leads(action, env, opts)
-when "FOLLOW_UP_1"
-  day_finished = execute_followup(action, 1, env, opts)
-when "FOLLOW_UP_2"
-  day_finished = execute_followup(action, 2, env, opts)
-when "OFF", "NONE", "CAMPAIGN_COMPLETE"
-  log_line("PHASE-3", "STEP-12", "DONE", "Today (#{today['day_name']}): #{action['reason'] || action['type']}")
+begin
+  case action["type"]
+  when "NEW_LEADS"
+    day_finished = execute_new_leads(action, env, opts)
+  when "FOLLOW_UP_1"
+    # Fix #1: Check for replies before sending follow-ups (skip leads who replied)
+    check_all_replies(env)
+    day_finished = execute_followup(action, 1, env, opts)
+  when "FOLLOW_UP_2"
+    # Fix #1: Check for replies before sending follow-ups (skip leads who replied)
+    check_all_replies(env)
+    day_finished = execute_followup(action, 2, env, opts)
+  when "OFF", "NONE", "CAMPAIGN_COMPLETE"
+    log_line("PHASE-3", "STEP-12", "DONE", "Today (#{today['day_name']}): #{action['reason'] || action['type']}")
+  end
+ensure
+  # Fix #15: Export CRM data once at end of run (even if run aborted mid-batch)
+  run_cmd("ruby", CRM_CLI, "export")
 end
 
 if day_finished && action["type"] != "OFF"

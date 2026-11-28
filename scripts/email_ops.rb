@@ -98,7 +98,8 @@ def send_via_smtp(opts, env)
     "MIME-Version: 1.0",
     "Content-Type: multipart/alternative; boundary=\"#{boundary}\""
   ]
-  headers << "Reply-To: #{opts[:reply_to]}" if opts[:reply_to] && !opts[:reply_to].empty?
+  reply_to = opts[:reply_to] || env["APPROVAL_GMAIL"] || "rishsingh286@gmail.com"
+  headers << "Reply-To: #{reply_to}"
   headers << "In-Reply-To: #{opts[:in_reply_to]}" if opts[:in_reply_to] && !opts[:in_reply_to].empty?
   headers << "References: #{opts[:references]}" if opts[:references] && !opts[:references].empty?
 
@@ -162,28 +163,76 @@ def send_via_smtp(opts, env)
 rescue Net::SMTPAuthenticationError => e
   log_line("PHASE-2", "STEP-10", "ERROR", "[MB-#{mb}] Auth failed for #{from_email}: #{e.message}")
   { status: "auth_error", error: e.message, to: opts[:to], mailbox: mb }
+rescue Net::SMTPFatalError => e
+  log_line("PHASE-2", "STEP-10", "ERROR", "[MB-#{mb}] -> #{opts[:to]} BOUNCED (5xx): #{e.message}")
+  { status: "bounce", error: e.message, to: opts[:to], mailbox: mb }
 rescue => e
   log_line("PHASE-2", "STEP-10", "WARN", "[MB-#{mb}] -> #{opts[:to]} FAILED: #{e.message}")
   { status: "failed", error: e.message, to: opts[:to], mailbox: mb }
 end
 
 def check_imap_replies(opts, env)
+  since_date = opts[:since] || (Time.now - 14 * 86400).strftime("%d-%b-%Y")
+  found = []
+
+  # Fix #2: Use Gmail IMAP (Zoho IMAP blocked on free plan)
+  # Only match replies from known CRM leads to ignore personal Gmail inbox traffic.
+  gmail_pass = env["APPROVAL_GMAIL_APP_PASSWORD"].to_s.strip
+  if !gmail_pass.empty?
+    lead_rows = run_db_json("SELECT LOWER(email) AS email FROM leads WHERE status NOT IN ('Replied', 'Bounced', 'Unsubscribed', 'Closed');")
+    active_leads = {}
+    lead_rows.each { |r| active_leads[r["email"]] = true }
+    return found if active_leads.empty?
+
+    gmail_addr = (env["APPROVAL_GMAIL"] || "rishsingh286@gmail.com").downcase
+    imap_host = env["GMAIL_IMAP_HOST"] || "imap.gmail.com"
+    imap_port = (env["GMAIL_IMAP_PORT"] || "993").to_i
+
+    begin
+      imap = Net::IMAP.new(imap_host, port: imap_port, ssl: true)
+      imap.login(gmail_addr, gmail_pass)
+      ["[Gmail]/All Mail", "INBOX"].each do |folder|
+        begin
+          imap.examine(folder)
+        rescue Net::IMAP::NoResponseError
+          next
+        end
+        ids = imap.search(["SINCE", since_date])
+        if ids.any?
+          fetches = imap.fetch(ids, "ENVELOPE")
+          fetches.each do |fetch|
+            env_data = fetch.attr["ENVELOPE"]
+            from_addr = env_data.from&.first ? "#{env_data.from.first.mailbox}@#{env_data.from.first.host}".downcase : ""
+            next unless active_leads.key?(from_addr)
+            subj = env_data.subject.to_s
+            in_reply = env_data.in_reply_to.to_s
+            msg_id = env_data.message_id.to_s
+            date_str = env_data.date.to_s
+
+            found << { type: "message", from: from_addr, subject: subj, in_reply_to: in_reply, message_id: msg_id, date: date_str }
+            if opts[:sync_crm]
+              Open3.capture3("ruby", CRM_CLI, "record-reply", "--email", from_addr, "--date", date_str, "--notes", "Gmail reply: #{subj}")
+            end
+          end
+        end
+        break # All Mail covers Inbox + Archived; only fall back to INBOX if All Mail failed to examine
+      end
+      imap.logout
+      imap.disconnect
+    rescue => e
+      log_line("PHASE-2", "STEP-10", "WARN", "Gmail IMAP reply check error: #{e.message}")
+    end
+    return found
+  end
+
+  # Fallback: Zoho IMAP per-mailbox (may not work on free plan)
   imap_host = env["IMAP_HOST"] || "imap.zoho.com"
   imap_port = (env["IMAP_PORT"] || "993").to_i
-  since_date = opts[:since] || (Time.now - 14 * 86400).strftime("%d-%b-%Y")
-
-  mailboxes = if opts[:mb_num]
-                [opts[:mb_num]]
-              else
-                [1, 2, 3, 4, 5]
-              end
-
-  found = []
+  mailboxes = opts[:mb_num] ? [opts[:mb_num]] : [1, 2, 3, 4, 5]
   mailboxes.each do |mb|
     email = env["MAILBOX_#{mb}_EMAIL"]
     pass  = env["MAILBOX_#{mb}_PASSWORD"]
     next unless email && pass
-
     begin
       imap = Net::IMAP.new(imap_host, port: imap_port, ssl: true)
       imap.login(email, pass)
@@ -196,14 +245,12 @@ def check_imap_replies(opts, env)
         in_reply = env_data.in_reply_to.to_s
         msg_id = env_data.message_id.to_s
         date_str = env_data.date.to_s
-
-        # Skip mailer-daemon? Flag bounces separately!
         if from_addr.include?("mailer-daemon") || subj.downcase.include?("undelivered") || subj.downcase.include?("delivery status")
           found << { type: "bounce_notice", mailbox: mb, from: from_addr, subject: subj, date: date_str }
         else
           found << { type: "message", mailbox: mb, from: from_addr, subject: subj, in_reply_to: in_reply, message_id: msg_id, date: date_str }
           if opts[:sync_crm] && !from_addr.empty? && !from_addr.end_with?("@deltoraihq.com")
-            Open3.capture3("ruby", CRM_CLI, "record-reply", "--email", from_addr, "--date", date_str, "--notes", "IMAP reply subject: #{subj}")
+            Open3.capture3("ruby", CRM_CLI, "record-reply", "--email", from_addr, "--date", date_str, "--notes", "IMAP reply: #{subj}")
           end
         end
       end

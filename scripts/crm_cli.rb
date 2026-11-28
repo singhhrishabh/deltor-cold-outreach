@@ -399,7 +399,6 @@ def cmd_record_send(args)
     );
   SQL
 
-  export_all!
   puts JSON.pretty_generate({ status: "recorded", email: opts[:email], touchpoint: opts[:touchpoint], message_id: opts[:message_id] })
 end
 
@@ -444,7 +443,6 @@ def cmd_record_reply(args)
     VALUES (#{lead["campaign_id"]}, #{lead["id"]}, 'reply', #{sql_str(opts[:email])}, #{sql_str(lead["from_email"])}, 'Reply detected', 'received');
   SQL
 
-  export_all!
   puts JSON.pretty_generate({ status: "reply_recorded", email: opts[:email] })
 end
 
@@ -471,7 +469,6 @@ def cmd_record_bounce(args)
     VALUES (#{lead["campaign_id"]}, #{lead["id"]}, 'bounce', #{sql_str(opts[:email])}, 'bounced', #{sql_str(opts[:reason])});
   SQL
 
-  export_all!
   bstats = compute_bounce_stats(lead["campaign_id"])
   action = bstats[:bounce_rate_pct] > 3.0 ? "HALT_ALL_MAILBOXES" : (bstats[:bounce_rate_pct] >= 2.0 ? "SLOW_JITTER_90_120S" : "CONTINUE")
   puts JSON.pretty_generate(bstats.merge(email: opts[:email], action: action))
@@ -484,10 +481,12 @@ def cmd_due_followups(args)
   OptionParser.new do |o|
     o.on("--fu N", Integer) { |v| opts[:fu] = v }
     o.on("--batch N", Integer) { |v| opts[:batch] = v }
+    o.on("--region R") { |v| opts[:region] = v }
   end.parse!(args)
 
   fu = opts[:fu] or abort("Missing --fu (1 or 2)")
   where_batch = opts[:batch] ? "AND l.batch_number = #{opts[:batch]}" : ""
+  where_batch += " AND l.region = #{sql_str(opts[:region])}" if opts[:region]
 
   extra_cond = case fu
                when 1 then "AND l.email_1_sent_at IS NOT NULL AND l.fu1_sent_at IS NULL"

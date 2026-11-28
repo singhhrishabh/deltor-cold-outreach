@@ -21,6 +21,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: outreach-pipeline
+  cancel-in-progress: false
+
 jobs:
   outreach:
     runs-on: ubuntu-latest
@@ -74,6 +78,7 @@ jobs:
           SENDER_WEBSITE=www.deltorai.com
           GEMINI_API_KEY=${GEMINI_API_KEY}
           EOF
+          sed -i 's/^[[:space:]]*//' .env
 
       - name: Determine region for this trigger
         id: reg
@@ -102,6 +107,7 @@ jobs:
           ruby scripts/autonomous_runner.rb $ARGS
 
       - name: Persist CRM database, CSVs & logs to private repo
+        if: always()
         run: |
           rm -f .env
           git config user.name "Deltor Outreach Bot"
