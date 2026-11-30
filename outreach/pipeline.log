@@ -73,3 +73,15 @@ outreach template and different mail or thing
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please check your p. Retrying in 10s...
+[2026-11-30 21:49:19 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-11-30 21:49:19 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-11-30 21:49:19 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-11-30 21:49:20 UTC] [PHASE-1] [STEP-1] START     Autonomous Batch 1/6: Finding 50 RE & Law Firm leads across MENA, UK, US_EAST, US_WEST.
+[2026-11-30 21:49:20 UTC] [GEMINI] [RETRY] WARN      Attempt 1/3 failed: Gemini API HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your p. Retrying in 5s...
+[2026-11-30 21:49:25 UTC] [GEMINI] [RETRY] WARN      Attempt 2/3 failed: Gemini API HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your p. Retrying in 10s...
