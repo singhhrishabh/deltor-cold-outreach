@@ -36,6 +36,13 @@ REGION_WINDOWS_UTC = {
 
 DAILY_SEND_CAP_PER_MAILBOX = 45  # Safety margin below Zoho's 50/day limit
 
+GEMINI_MODELS = %w[
+  gemini-3-flash-preview
+  gemini-3.5-flash-lite
+  gemini-3.1-flash-lite
+  gemini-3.8-flash
+].freeze
+
 def load_env
   env = {}
   return env unless File.exist?(ENV_PATH)
@@ -83,39 +90,69 @@ def truncate_log(max_lines = 500)
   end
 end
 
-# Fix #4: Gemini API with exponential backoff retry
-def gemini_generate(api_key, prompt, model: "gemini-3.8-flash", use_search: false, retries: 3)
-  uri = URI("https://generativelanguage.googleapis.com/v1beta/models/#{model}:generateContent?key=#{api_key}")
-  body = {
-    contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.4 }
-  }
-  body[:tools] = [{ google_search: {} }] if use_search
+# Fix #4: Gemini API with multi-model fallback, quota/search fallback, and backoff retry
+def gemini_generate(api_key, prompt, model: GEMINI_MODELS.first, use_search: false, json_mode: false, retries: 2)
+  models_to_try = ([model] + GEMINI_MODELS).uniq
+  search_flag = use_search
+  last_err = nil
 
-  attempt = 0
-  begin
-    attempt += 1
-    http = Net::HTTP.new(uri.host, uri.port)
-    http.use_ssl = true
-    http.read_timeout = 120
+  models_to_try.each do |m|
+    retries.times do |idx|
+      attempt = idx + 1
+      begin
+        uri = URI("https://generativelanguage.googleapis.com/v1beta/models/#{m}:generateContent?key=#{api_key}")
+        gen_cfg = { temperature: 0.4, maxOutputTokens: 16384 }
+        gen_cfg[:responseMimeType] = "application/json" if json_mode
+        body = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: gen_cfg
+        }
+        body[:tools] = [{ google_search: {} }] if search_flag
 
-    req = Net::HTTP::Post.new(uri.request_uri, "Content-Type" => "application/json")
-    req.body = JSON.generate(body)
-    res = http.request(req)
-    raise "Gemini API HTTP #{res.code}: #{res.body[0..300]}" unless res.is_a?(Net::HTTPSuccess)
+        http = Net::HTTP.new(uri.host, uri.port)
+        http.use_ssl = true
+        http.read_timeout = 120
 
-    parsed = JSON.parse(res.body)
-    text = parsed.dig("candidates", 0, "content", "parts")&.map { |p| p["text"] }&.join("\n").to_s
-    text.sub(/\A\s*```(?:json)?\s*/i, "").sub(/\s*```\s*\z/, "").strip
-  rescue => e
-    if attempt < retries
-      delay = 5 * (2 ** (attempt - 1))  # 5s, 10s, 20s
-      log_line("GEMINI", "RETRY", "WARN", "Attempt #{attempt}/#{retries} failed: #{e.message[0..120]}. Retrying in #{delay}s...")
-      sleep(delay)
-      retry
+        req = Net::HTTP::Post.new(uri.request_uri, "Content-Type" => "application/json")
+        req.body = JSON.generate(body)
+        res = http.request(req)
+
+        unless res.is_a?(Net::HTTPSuccess)
+          err_msg = "Gemini (#{m}, search=#{search_flag}) HTTP #{res.code}: #{res.body.gsub(/\s+/, ' ')[0..240]}"
+          # Search grounding returns HTTP 429 on free tier; disable search and retry immediately
+          if res.code.to_i == 429 && search_flag
+            log_line("GEMINI", "FALLBACK", "WARN", "#{err_msg} — disabling google_search grounding and retrying.")
+            search_flag = false
+            next
+          end
+          # Move immediately to next model on 404 or 429
+          if [404, 429].include?(res.code.to_i)
+            log_line("GEMINI", "FALLBACK", "WARN", "#{err_msg} — trying next model.")
+            last_err = RuntimeError.new(err_msg)
+            break
+          end
+          raise err_msg
+        end
+
+        parsed = JSON.parse(res.body)
+        text = parsed.dig("candidates", 0, "content", "parts")&.map { |p| p["text"] }&.join("\n").to_s
+        cleaned = text.sub(/\A\s*```(?:json)?\s*/i, "").sub(/\s*```\s*\z/, "").strip
+        raise "Empty response from #{m}" if cleaned.empty?
+        return cleaned
+      rescue => e
+        last_err = e
+        if attempt < retries
+          delay = 5 * attempt
+          log_line("GEMINI", "RETRY", "WARN", "#{m} attempt #{attempt}/#{retries} failed: #{e.message[0..120]}. Retrying in #{delay}s...")
+          sleep(delay)
+        else
+          log_line("GEMINI", "FALLBACK", "WARN", "#{m} exhausted retries (#{e.message[0..120]}). Trying next model...")
+        end
+      end
     end
-    raise
   end
+
+  raise(last_err || "All Gemini models failed")
 end
 
 def valid_mx?(email)
@@ -177,36 +214,51 @@ def ensure_today_batch_researched(batch_num, env)
 
   log_line("PHASE-1", "STEP-1", "START", "Autonomous Batch #{batch_num}/6: Finding 50 RE & Law Firm leads across MENA, UK, US_EAST, US_WEST.")
   existing_domains = query_db("SELECT domain FROM companies;").map { |r| r["domain"] }
+  existing_emails  = query_db("SELECT LOWER(email) AS email FROM leads;").map { |r| r["email"] }
 
-  research_prompt = <<~PROMPT
-    You are a B2B lead researcher for Deltor AI (AI workflow automation agency).
-    Find 50 REAL, distinct small-to-mid-scale companies split roughly evenly between:
-    - Real Estate agencies/brokerages ("real_estate")
-    - Law firms ("law_firm")
-    Distributed across 4 regions: MENA (Asia/Dubai), UK (Europe/London), US_EAST (America/New_York), US_WEST (America/Los_Angeles).
-    Exclude these already-contacted domains: #{existing_domains.first(200).join(', ')}.
+  # Split into 2 chunks of 25 leads to avoid JSON truncation and hit higher reliability
+  region_chunks = [
+    ["MENA (Asia/Dubai) and UK (Europe/London)", "13 MENA and 12 UK"],
+    ["US_EAST (America/New_York) and US_WEST (America/Los_Angeles)", "13 US_EAST and 12 US_WEST"]
+  ]
 
-    For each company, identify a decision-maker (Founder, CEO, Managing Partner, Head of Growth/Ops), their realistic business email, public intent signals (funding, hiring, expanding, leadership_change, tech_switch), workflow pain point, and a tailored Alex Hormozi cold email (55-80 words, <=7 word subject, **bold** on 2-4 key phrases, unique offer per lead, CTA: 12-min call).
+  leads = []
+  region_chunks.each_with_index do |(region_desc, split_desc), chunk_idx|
+    excluded_domains = (existing_domains + leads.map { |l| l["website"].to_s.sub(%r{\Ahttps?://(www\.)?}i, "").split("/").first.downcase }).uniq.first(250)
+    research_prompt = <<~PROMPT
+      You are a B2B lead researcher for Deltor AI (AI workflow automation agency).
+      Find 25 REAL, distinct small-to-mid-scale companies split roughly evenly between:
+      - Real Estate agencies/brokerages ("real_estate")
+      - Law firms ("law_firm")
+      Distributed across #{region_desc} (#{split_desc}).
+      Exclude these domains: #{excluded_domains.join(', ')}.
 
-    Return ONLY valid JSON array of 50 objects with exact keys:
-    company, website, niche, region, timezone, contact_name, title, email, linkedin,
-    signals (array), signal_tier ("HOT"|"WARM"|"COLD"), workflow_pain_point,
-    recommended_ai_solution, email_subject, email_body
-  PROMPT
+      For each company, identify a decision-maker (Founder, CEO, Managing Partner, Head of Growth/Ops), their realistic business email on the company's real domain, public intent signals (hiring, expanding, awards, tech_switch, growth), workflow pain point, and a tailored Alex Hormozi cold email (55-80 words, <=7 word subject, **bold** on 2-4 key phrases, unique offer per lead, CTA: 12-min call).
 
-  # Fix #3: Gemini JSON parse with retry on bad output
-  raw_json = gemini_generate(api_key, research_prompt, use_search: true)
-  leads = begin
-    JSON.parse(raw_json)
-  rescue JSON::ParserError => e
-    log_line("PHASE-1", "STEP-5", "WARN", "Gemini returned invalid JSON (#{e.message[0..80]}). Retrying with stricter prompt...")
-    raw_json = gemini_generate(api_key, "#{research_prompt}\n\nIMPORTANT: Return ONLY a valid JSON array. No markdown, no commentary, no code fences. Start with [ and end with ].", use_search: true)
-    begin
-      JSON.parse(raw_json)
-    rescue JSON::ParserError
-      abort("Gemini returned invalid JSON twice. Raw output (first 500 chars): #{raw_json[0..500]}")
+      Return ONLY a valid JSON array of 25 objects with exact keys:
+      company, website, niche, region, timezone, contact_name, title, email, linkedin,
+      signals (array), signal_tier ("HOT"|"WARM"|"COLD"), workflow_pain_point,
+      recommended_ai_solution, email_subject, email_body
+    PROMPT
+
+    # Fix #3: Gemini JSON parse with regex array extraction + retry on bad output
+    raw_json = gemini_generate(api_key, research_prompt, use_search: false, json_mode: true)
+    chunk_leads = begin
+      JSON.parse(raw_json[/\[.*\]/m] || raw_json)
+    rescue JSON::ParserError => e
+      log_line("PHASE-1", "STEP-5", "WARN", "Chunk #{chunk_idx + 1} invalid JSON (#{e.message[0..80]}). Retrying with stricter prompt...")
+      raw_json = gemini_generate(api_key, "#{research_prompt}\n\nIMPORTANT: Return ONLY a valid JSON array starting with [ and ending with ].", use_search: false, json_mode: true)
+      begin
+        JSON.parse(raw_json[/\[.*\]/m] || raw_json)
+      rescue JSON::ParserError
+        abort("Gemini returned invalid JSON twice for chunk #{chunk_idx + 1}. Raw output (first 400 chars): #{raw_json[0..400]}")
+      end
     end
+    leads.concat(chunk_leads) if chunk_leads.is_a?(Array)
   end
+
+  leads.reject! { |l| existing_emails.include?(l["email"].to_s.strip.downcase) }
+  leads.uniq! { |l| l["email"].to_s.strip.downcase }
 
   leads.each do |l|
     r = l["region"].to_s.upcase.gsub(/[\s-]+/, "_")
@@ -323,7 +375,7 @@ def execute_new_leads(action, env, opts)
   end
 
   remaining = query_db("SELECT COUNT(*) AS c FROM leads WHERE batch_number=#{batch_num} AND email_1_sent_at IS NULL AND status='New';").first["c"].to_i
-  if remaining == 0 || opts[:region].nil? || opts[:region] == "US_WEST"
+  if remaining == 0 || opts[:region].nil?
     run_cmd("ruby", STATE_MGR, "mark-done", batch_num.to_s, "email1")
     log_line("PHASE-2", "STEP-10", "DONE", "Batch #{batch_num} Email #1 complete.")
     return true
@@ -378,28 +430,34 @@ def execute_followup(action, fu_num, env, opts)
         next
       end
 
-      # Fix #13: Template-based fallback when Gemini unavailable
-      fu_text = if !api_key.empty?
-                  gemini_generate(api_key, <<~P)
-                    Write a 35-50 word Alex Hormozi follow-up ##{fu_num} email for #{lead['first_name']} at #{lead['company_name']} (#{lead['niche']}).
-                    Pain point: #{lead['workflow_pain_point']}. Solution: #{lead['recommended_ai_solution']}.
-                    #{fu_num == 1 ? 'Add a quick proof point (70% faster in 14 days).' : 'Soft scarcity close (2 pilot spots/month, ROI guaranteed).'}
-                    Use **bold** on 2 key phrases. No subject line, no signature.
-                  P
-                else
-                  template_file = File.join(ROOT_DIR, "templates", "followup_#{fu_num}.txt")
-                  if File.exist?(template_file)
-                    File.read(template_file)
-                      .gsub("{{first_name}}", lead["first_name"].to_s)
-                      .gsub("{{company}}", lead["company_name"].to_s)
-                      .gsub("{{niche_label}}", lead["niche"].to_s.gsub("_", " "))
-                      .gsub("{{ai_solution_name}}", lead["recommended_ai_solution"].to_s)
-                  else
-                    fu_num == 1 ?
-                      "#{lead['first_name']},\n\nQuick follow-up—we cut manual turnaround by **70% in 14 days** for a similar firm. Worth **12 minutes this week**?" :
-                      "#{lead['first_name']},\n\nLast note—we only take **2 new pilot partners this month** with **guaranteed ROI**. Happy to leave it here if timing is off."
-                  end
-                end
+      # Fix #13: Template-based fallback when Gemini unavailable or errors out
+      fu_text = nil
+      if !api_key.empty?
+        begin
+          fu_text = gemini_generate(api_key, <<~P)
+            Write a 35-50 word Alex Hormozi follow-up ##{fu_num} email for #{lead['first_name']} at #{lead['company_name']} (#{lead['niche']}).
+            Pain point: #{lead['workflow_pain_point']}. Solution: #{lead['recommended_ai_solution']}.
+            #{fu_num == 1 ? 'Add a quick proof point (70% faster in 14 days).' : 'Soft scarcity close (2 pilot spots/month, ROI guaranteed).'}
+            Use **bold** on 2 key phrases. No subject line, no signature.
+          P
+        rescue => e
+          log_line("PHASE-2", "STEP-10", "WARN", "Gemini FU#{fu_num} generation failed (#{e.message[0..80]}). Falling back to template.")
+        end
+      end
+      if fu_text.nil? || fu_text.strip.empty?
+        template_file = File.join(ROOT_DIR, "templates", "followup_#{fu_num}.txt")
+        if File.exist?(template_file)
+          fu_text = File.read(template_file)
+            .gsub("{{first_name}}", lead["first_name"].to_s)
+            .gsub("{{company}}", lead["company_name"].to_s)
+            .gsub("{{niche_label}}", lead["niche"].to_s.gsub("_", " "))
+            .gsub("{{ai_solution_name}}", lead["recommended_ai_solution"].to_s)
+        else
+          fu_text = fu_num == 1 ?
+            "#{lead['first_name']},\n\nQuick follow-up—we cut manual turnaround by **70% in 14 days** for a similar firm. Worth **12 minutes this week**?" :
+            "#{lead['first_name']},\n\nLast note—we only take **2 new pilot partners this month** with **guaranteed ROI**. Happy to leave it here if timing is off."
+        end
+      end
 
       tmp = Tempfile.new(["fu", ".txt"])
       tmp.write(fu_text)
@@ -439,7 +497,7 @@ def execute_followup(action, fu_num, env, opts)
 
   rem_out, _, _ = run_cmd("ruby", CRM_CLI, "due-followups", "--fu", fu_num.to_s, "--batch", batch_num.to_s)
   remaining = (JSON.parse(rem_out)["count"] || 0).to_i
-  if remaining == 0 || opts[:region].nil? || opts[:region] == "US_WEST"
+  if remaining == 0 || opts[:region].nil?
     run_cmd("ruby", STATE_MGR, "mark-done", batch_num.to_s, "fu#{fu_num}")
     log_line("PHASE-2", "STEP-10", "DONE", "Batch #{batch_num} Follow-up ##{fu_num} complete.")
     return true
@@ -473,7 +531,7 @@ end
 def verify_live_connections!(env)
   api_key = env["GEMINI_API_KEY"].to_s.strip
   abort("GEMINI_API_KEY missing in .env") if api_key.empty?
-  uri = URI("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash?key=#{api_key}")
+  uri = URI("https://generativelanguage.googleapis.com/v1beta/models?key=#{api_key}")
   http = Net::HTTP.new(uri.host, uri.port)
   http.use_ssl = true
   http.read_timeout = 20

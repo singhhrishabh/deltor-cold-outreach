@@ -251,7 +251,7 @@ def cmd_import_leads(args)
           #{sql_str(item["workflow_pain_point"] || "")}, #{sql_str(item["recommended_ai_solution"] || "")}
         );
       SQL
-      company_id = run_sql("SELECT last_insert_rowid() AS id;", json_mode: true).first["id"].to_i
+      company_id = run_sql("SELECT id FROM companies WHERE domain=#{sql_str(domain)} LIMIT 1;", json_mode: true).first["id"].to_i
       created_companies += 1
     else
       company_id = comp_rows.first["id"].to_i
@@ -281,7 +281,7 @@ def cmd_import_leads(args)
         'New', 'Send Email #1', #{sql_str(item["notes"] || "")}
       );
     SQL
-    lead_id = run_sql("SELECT last_insert_rowid() AS id;", json_mode: true).first["id"].to_i
+    lead_id = run_sql("SELECT id FROM leads WHERE email=#{sql_str(email)} LIMIT 1;", json_mode: true).first["id"].to_i
     inserted_leads += 1
 
     if signal_tier == "HOT"

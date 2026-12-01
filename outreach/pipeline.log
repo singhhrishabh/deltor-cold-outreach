@@ -45,3 +45,30 @@ outreach template and different mail or thing
 [2026-11-28 09:04:19 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-11-28 09:04:19 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-11-28 09:04:28 UTC] [PREFLIGHT] [AUTH] OK        Verified Gemini API + Gmail IMAP + 5/5 Zoho SMTP logins (0 emails sent).
+[2026-11-30 09:00:54 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> scott.rasmusen@gibsonkerr.co.uk | Subject: "Gibson Kerr conveyancing & KYC backlog" | Status: sent
+[2026-11-30 09:02:07 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> sam.hall@hallbrown.co.uk | Subject: "Hall Brown Form E disclosure bottleneck" | Status: sent
+[2026-11-30 09:03:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> feyi@rslaw.co.uk | Subject: "Raymond Saul AML & lease review drag" | Status: sent
+[2026-11-30 09:04:34 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> yulia@barnes-law.co.uk | Subject: "Barnes Law Mayfair intake & KYC speed" | Status: sent
+[2026-11-30 09:05:50 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jon@ardenestates.co.uk | Subject: "7-branch West Midlands valuation follow-up" | Status: sent
+[2026-11-30 09:06:56 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> emma@weletproperties.co.uk | Subject: "Manchester Rightmove viewing booking speed" | Status: sent
+[2026-11-30 09:08:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> peter.shand@murraybeith.co.uk | Subject: "Murray Beith estate & wealth doc speed" | Status: sent
+[2026-11-30 09:09:09 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> tasnim@privateclientsolicitors.co.uk | Subject: "Manchester HNW probate intake bottleneck" | Status: sent
+[2026-11-30 09:10:17 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> hannah@tavistockbow.com | Subject: "Tavistock Bow tenancy & chain chasing" | Status: sent
+[2026-11-30 09:11:20 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> rob@glp.co.uk | Subject: "3-branch London Zoopla lead response" | Status: sent
+[2026-11-30 10:22:47 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> oliver@oliverjames.co.uk | Subject: "Salford valuation follow-up leak" | Status: sent
+[2026-11-30 11:28:34 UTC] [PHASE-2] [STEP-10] WARN      [MB-4] -> james@stevensonwhyte.co.uk FAILED: Network is unreachable - connect(2) for "smtp.zoho.com" port 465
+[2026-11-30 13:33:00 UTC] [PHASE-2] [STEP-10] WARN      [MB-4] -> michael@macgregorproperty.co.uk FAILED: SSL_read: Operation timed out
+[2026-11-30 19:33:31 UTC] [PHASE-2] [STEP-10] WARN      [MB-4] -> james@stevensonwhyte.co.uk FAILED: getaddrinfo: nodename nor servname provided, or not known
+[2026-11-30 19:34:02 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> james@stevensonwhyte.co.uk | Subject: "North West block management ticket triage" | Status: sent
+[2026-11-30 19:35:22 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> michael@macgregorproperty.co.uk | Subject: "Edinburgh lettings onboarding without admin drag" | Status: sent
+[2026-11-30 19:35:32 UTC] [PHASE-2] [STEP-10] WARN      [MB-1] -> dmitriy@riseboston.com FAILED: getaddrinfo: nodename nor servname provided, or not known
+[2026-12-01 08:02:13 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-01 08:02:47 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-01 08:02:48 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-01 08:02:48 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-01 08:03:06 UTC] [PHASE-2] [STEP-10] WARN      Gmail IMAP reply check error: getaddrinfo: nodename nor servname provided, or not known
+[2026-12-01 09:50:04 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-01 09:50:47 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-01 09:50:48 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-01 09:50:48 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-01 09:51:25 UTC] [PREFLIGHT] [AUTH] OK        Verified Gemini API + Gmail IMAP + 5/5 Zoho SMTP logins (0 emails sent).
