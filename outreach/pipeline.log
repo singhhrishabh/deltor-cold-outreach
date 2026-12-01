@@ -76,3 +76,7 @@ outreach template and different mail or thing
 [2026-12-01 10:59:35 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-01 10:59:35 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-01 10:59:42 UTC] [PREFLIGHT] [AUTH] OK        Verified Gemini API + Gmail IMAP + 5/5 Zoho SMTP logins (0 emails sent).
+[2026-12-01 23:32:41 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-01 23:32:41 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-01 23:32:41 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-01 23:32:41 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 1 already researched and stored in CRM; dispatching pending region.
