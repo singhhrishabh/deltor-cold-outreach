@@ -84,3 +84,19 @@ outreach template and different mail or thing
 [2026-12-02 06:23:02 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-02 06:23:02 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-02 06:23:02 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 1 already researched and stored in CRM; dispatching pending region.
+[2026-12-02 12:21:19 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-02 12:21:19 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-02 12:21:19 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-02 12:21:19 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 1 already researched and stored in CRM; dispatching pending region.
+[2026-12-02 12:21:21 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> dmitriy@riseboston.com | Subject: "Boston rental & buyer showing automation" | Status: sent
+[2026-12-02 12:22:32 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jbuhler@bdhllp.com | Subject: "Buhler Duggal Series A-C diligence speed" | Status: sent
+[2026-12-02 12:23:33 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> mglennon@bhpklaw.com | Subject: "BHPK medical & discovery chronology AI" | Status: sent
+[2026-12-02 12:24:32 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jose@chezre.com | Subject: "Chez Realty post-acquisition lead speed" | Status: sent
+[2026-12-02 12:25:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> michael@bullrealty.com | Subject: "Bull Realty Crexi & OM bottleneck" | Status: sent
+[2026-12-02 12:26:42 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jpiedra@kttlaw.com | Subject: "KTT class-action e-discovery speed" | Status: sent
+[2026-12-02 12:27:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> jb@mbreny.com | Subject: "Manhattan co-op board & investor speed" | Status: sent
+[2026-12-02 12:28:57 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> erin@broadboutique.com | Subject: "Boston + West Palm multi-market lead flow" | Status: sent
+[2026-12-02 12:29:57 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> rkb@coffeyburlington.com | Subject: "Coffey Burlington trial transcript prep" | Status: sent
+[2026-12-02 12:30:54 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> mrgrey@esrarealty.com | Subject: "Harlem rental & maintenance triage drag" | Status: sent
+[2026-12-02 12:31:50 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> achonoles@kkwc.com | Subject: "KKWC private funds LPA review speed" | Status: sent
+[2026-12-02 12:32:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> eteusink@williamsteusink.com | Subject: "Williams Teusink closing & lease review" | Status: sent
