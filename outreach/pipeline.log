@@ -158,3 +158,34 @@ outreach template and different mail or thing
 [2026-12-03 11:07:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> rob@glp.co.uk | Subject: "Re: 3-branch London Zoopla lead response" | Status: sent
 [2026-12-03 11:08:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> james@stevensonwhyte.co.uk | Subject: "Re: North West block management ticket triage" | Status: sent
 [2026-12-03 11:09:50 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> michael@macgregorproperty.co.uk | Subject: "Re: Edinburgh lettings onboarding without admin drag" | Status: sent
+[2026-12-03 16:24:58 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-03 16:24:58 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-03 16:24:58 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-03 16:24:59 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-03 16:25:00 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-03 16:25:00 UTC] [PHASE-2] [STEP-10] START     Follow-up #1 Batch 1 (US_EAST): 12 pending leads.
+[2026-12-03 16:25:12 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> dmitriy@riseboston.com | Subject: "Re: Boston rental & buyer showing automation" | Status: sent
+[2026-12-03 16:26:32 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
+[2026-12-03 16:26:37 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
+[2026-12-03 16:26:48 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jbuhler@bdhllp.com | Subject: "Re: Buhler Duggal Series A-C diligence speed" | Status: sent
+[2026-12-03 16:28:04 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
+[2026-12-03 16:28:09 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
+[2026-12-03 16:28:12 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> mglennon@bhpklaw.com | Subject: "Re: BHPK medical & discovery chronology AI" | Status: sent
+[2026-12-03 16:29:54 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jose@chezre.com | Subject: "Re: Chez Realty post-acquisition lead speed" | Status: sent
+[2026-12-03 16:31:01 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
+[2026-12-03 16:31:06 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
+[2026-12-03 16:31:10 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> michael@bullrealty.com | Subject: "Re: Bull Realty Crexi & OM bottleneck" | Status: sent
+[2026-12-03 16:32:08 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
+[2026-12-03 16:32:13 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
+[2026-12-03 16:32:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jpiedra@kttlaw.com | Subject: "Re: KTT class-action e-discovery speed" | Status: sent
+[2026-12-03 16:33:28 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-03 16:33:31 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> jb@mbreny.com | Subject: "Re: Manhattan co-op board & investor speed" | Status: sent
+[2026-12-03 16:34:29 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-03 16:34:45 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> erin@broadboutique.com | Subject: "Re: Boston + West Palm multi-market lead flow" | Status: sent
+[2026-12-03 16:35:48 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-03 16:36:01 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> rkb@coffeyburlington.com | Subject: "Re: Coffey Burlington trial transcript prep" | Status: sent
+[2026-12-03 16:37:10 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-03 16:37:23 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> mrgrey@esrarealty.com | Subject: "Re: Harlem rental & maintenance triage drag" | Status: sent
+[2026-12-03 16:38:32 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-03 16:38:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> achonoles@kkwc.com | Subject: "Re: KKWC private funds LPA review speed" | Status: sent
+[2026-12-03 16:40:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> eteusink@williamsteusink.com | Subject: "Re: Williams Teusink closing & lease review" | Status: sent
