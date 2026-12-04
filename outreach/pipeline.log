@@ -232,3 +232,7 @@ outreach template and different mail or thing
 [2026-12-03 18:55:53 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> danny@sandiegobrokerage.com | Subject: "Re: San Diego sphere-of-influence reactivator" | Status: sent
 [2026-12-03 18:55:53 UTC] [PHASE-2] [STEP-10] DONE      Batch 1 Follow-up #1 complete.
 [2026-12-03 18:55:55 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-03 (FOLLOW_UP_1)" | Status: sent
+[2026-12-04 05:46:55 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-04 05:46:56 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-04 05:46:56 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-04 05:46:56 UTC] [PHASE-3] [STEP-12] DONE      Today (Fri): No Week 1/2 batches pending Follow-up #1 yet. Next new-lead batch runs Mon–Wed.
