@@ -276,3 +276,31 @@ outreach template and different mail or thing
 [2026-12-07 16:43:21 UTC] [GEMINI] [FALLBACK] WARN      gemini-3.1-flash-lite exhausted retries (Gemini (gemini-3.1-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe). Trying next model...
 [2026-12-07 16:43:23 UTC] [GEMINI] [RETRY] WARN      gemini-3.8-flash attempt 1/2 failed: Gemini (gemini-3.8-flash, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently experienc. Retrying in 5s...
 [2026-12-07 16:43:29 UTC] [GEMINI] [FALLBACK] WARN      gemini-3.8-flash exhausted retries (Gemini (gemini-3.8-flash, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently experienc). Trying next model...
+[2026-12-07 22:19:59 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-07 22:20:00 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-07 22:20:00 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-07 22:20:00 UTC] [PHASE-1] [STEP-1] START     Autonomous Batch 2/6: Finding 50 RE & Law Firm leads across MENA, UK, US_EAST, US_WEST.
+[2026-12-07 22:20:52 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
+[2026-12-07 22:21:13 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
+[2026-12-07 22:21:40 UTC] [PHASE-1] [STEP-5] DONE      MX-verified 29 leads for Batch 2.
+[2026-12-07 22:21:41 UTC] [PHASE-1] [STEP-8] DONE      Imported Batch 2 to SQLite CRM: {
+  "status": "imported",
+  "batch_number": 2,
+  "week_number": 1,
+  "leads_inserted": 29,
+  "duplicates_skipped": 0,
+  "companies_created": 29,
+  "hot_deals_created": 11
+}
+[2026-12-07 22:21:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> andyshepherd@dexters.co.uk | Subject: "Scaling Dexters' sales team" | Status: sent
+[2026-12-07 22:22:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> natasha.rees@forsters.co.uk | Subject: "Forsters' ESG automation" | Status: sent
+[2026-12-07 22:23:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> anita@benhams.com | Subject: "Benham & Reeves international reporting" | Status: sent
+[2026-12-07 22:24:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> richard.davies@chestertons.co.uk | Subject: "Chestertons digital transformation ROI" | Status: sent
+[2026-12-07 22:25:48 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> andrewsmith@bdbpitmans.com | Subject: "BDB Pitmans' planning efficiency" | Status: sent
+[2026-12-07 22:27:01 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> phil.hails-smith@joelsonlaw.com | Subject: "AI for Joelson's startup clients" | Status: sent
+[2026-12-07 22:28:07 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> lwoolley@kingsleynapley.co.uk | Subject: "Kingsley Napley's litigation speed" | Status: sent
+[2026-12-07 22:29:18 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> marnold@wedlakebell.com | Subject: "Wedlake Bell's IP automation" | Status: sent
+[2026-12-07 22:30:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> jonathan.werth@liferesidential.co.uk | Subject: "LiFE Residential's management tech" | Status: sent
+[2026-12-07 22:31:31 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> plittlemore@marshandparsons.co.uk | Subject: "Marsh & Parsons out-of-hours leads" | Status: sent
+[2026-12-07 22:32:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> d.salisbury@teacherstern.com | Subject: "Teacher Stern's property law speed" | Status: sent
+[2026-12-07 22:33:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> ndunning@stirlingackroyd.com | Subject: "Stirling Ackroyd commercial efficiency" | Status: sent
