@@ -308,3 +308,11 @@ outreach template and different mail or thing
 [2026-12-08 03:26:08 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-08 03:26:08 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-08 03:26:09 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 2 already researched and stored in CRM; dispatching pending region.
+[2026-12-08 05:34:01 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-08 05:34:01 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-08 05:34:01 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-08 05:34:01 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 2 already researched and stored in CRM; dispatching pending region.
+[2026-12-08 05:34:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jvance@desertstarrealty.com | Subject: "" | Status: sent
+[2026-12-08 05:34:59 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> kchen@svhomeadvisors.com | Subject: "" | Status: sent
+[2026-12-08 05:35:55 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> lmartinez@goldenstatelawfirm.com | Subject: "" | Status: sent
+[2026-12-08 05:37:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> bscott@pacificvistarealty.com | Subject: "" | Status: sent
