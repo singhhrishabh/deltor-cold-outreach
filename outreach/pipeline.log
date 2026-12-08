@@ -304,3 +304,7 @@ outreach template and different mail or thing
 [2026-12-07 22:31:31 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> plittlemore@marshandparsons.co.uk | Subject: "Marsh & Parsons out-of-hours leads" | Status: sent
 [2026-12-07 22:32:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> d.salisbury@teacherstern.com | Subject: "Teacher Stern's property law speed" | Status: sent
 [2026-12-07 22:33:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> ndunning@stirlingackroyd.com | Subject: "Stirling Ackroyd commercial efficiency" | Status: sent
+[2026-12-08 03:26:08 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-08 03:26:08 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-08 03:26:08 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-08 03:26:09 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 2 already researched and stored in CRM; dispatching pending region.
