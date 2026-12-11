@@ -477,3 +477,13 @@ outreach template and different mail or thing
 [2026-12-11 07:02:14 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-11 07:02:14 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
 [2026-12-11 07:02:19 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-11 08:23:28 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-11 08:23:28 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-11 08:23:28 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-11 08:23:28 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-11 08:23:30 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-11 08:23:30 UTC] [PHASE-2] [STEP-10] START     Follow-up #1 Batch 2 (US_WEST): 4 pending leads.
+[2026-12-11 08:23:37 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jvance@desertstarrealty.com | Subject: "Re: " | Status: sent
+[2026-12-11 08:25:07 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> kchen@svhomeadvisors.com | Subject: "Re: " | Status: sent
+[2026-12-11 08:26:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> lmartinez@goldenstatelawfirm.com | Subject: "Re: " | Status: sent
+[2026-12-11 08:28:00 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> bscott@pacificvistarealty.com | Subject: "Re: " | Status: sent
