@@ -454,3 +454,21 @@ outreach template and different mail or thing
 [2026-12-10 20:38:55 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-10 20:38:55 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
 [2026-12-10 20:39:13 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-11 02:12:13 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-11 02:12:13 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-11 02:12:13 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-11 02:12:13 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-11 02:12:15 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-11 02:12:15 UTC] [PHASE-2] [STEP-10] START     Follow-up #1 Batch 2 (UK): 12 pending leads.
+[2026-12-11 02:12:24 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> andyshepherd@dexters.co.uk | Subject: "Re: Scaling Dexters' sales team" | Status: sent
+[2026-12-11 02:13:58 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> natasha.rees@forsters.co.uk | Subject: "Re: Forsters' ESG automation" | Status: sent
+[2026-12-11 02:15:20 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> anita@benhams.com | Subject: "Re: Benham & Reeves international reporting" | Status: sent
+[2026-12-11 02:16:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> richard.davies@chestertons.co.uk | Subject: "Re: Chestertons digital transformation ROI" | Status: sent
+[2026-12-11 02:18:14 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> andrewsmith@bdbpitmans.com | Subject: "Re: BDB Pitmans' planning efficiency" | Status: sent
+[2026-12-11 02:19:28 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> phil.hails-smith@joelsonlaw.com | Subject: "Re: AI for Joelson's startup clients" | Status: sent
+[2026-12-11 02:20:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> lwoolley@kingsleynapley.co.uk | Subject: "Re: Kingsley Napley's litigation speed" | Status: sent
+[2026-12-11 02:21:48 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> marnold@wedlakebell.com | Subject: "Re: Wedlake Bell's IP automation" | Status: sent
+[2026-12-11 02:23:10 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> jonathan.werth@liferesidential.co.uk | Subject: "Re: LiFE Residential's management tech" | Status: sent
+[2026-12-11 02:24:38 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> plittlemore@marshandparsons.co.uk | Subject: "Re: Marsh & Parsons out-of-hours leads" | Status: sent
+[2026-12-11 02:26:01 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> d.salisbury@teacherstern.com | Subject: "Re: Teacher Stern's property law speed" | Status: sent
+[2026-12-11 02:27:06 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> ndunning@stirlingackroyd.com | Subject: "Re: Stirling Ackroyd commercial efficiency" | Status: sent
