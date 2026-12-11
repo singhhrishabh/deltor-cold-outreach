@@ -472,3 +472,8 @@ outreach template and different mail or thing
 [2026-12-11 02:24:38 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> plittlemore@marshandparsons.co.uk | Subject: "Re: Marsh & Parsons out-of-hours leads" | Status: sent
 [2026-12-11 02:26:01 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> d.salisbury@teacherstern.com | Subject: "Re: Teacher Stern's property law speed" | Status: sent
 [2026-12-11 02:27:06 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> ndunning@stirlingackroyd.com | Subject: "Re: Stirling Ackroyd commercial efficiency" | Status: sent
+[2026-12-11 07:02:14 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-11 07:02:14 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-11 07:02:14 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-11 07:02:14 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-11 07:02:19 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
