@@ -1,13 +1,3 @@
-[2026-11-27 20:51:25 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-11-27 20:53:41 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF FAIL | DKIM FAIL | DMARC FAIL for deltoraihq.com
-[2026-11-27 20:53:41 UTC] [PRE-FLIGHT] [PF-1] ERROR     DNS check failed for deltoraihq.com — HALTED.
-[2026-11-27 20:53:59 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-11-27 20:53:59 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-11-27 20:53:59 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-11-27 20:59:16 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-11-27 20:59:48 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-11-27 20:59:48 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-11-27 20:59:48 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-11-27 21:09:18 UTC] [PHASE-2] [STEP-10] WARN      [MB-1] -> rishsingh286@gmail.com FAILED: getaddrinfo: nodename nor servname provided, or not known
 [2026-11-27 21:09:52 UTC] [PHASE-2] [STEP-10] WARN      [MB-1] -> rishsingh286@gmail.com FAILED: wrong argument type Integer (expected OpenSSL/SSL/CTX)
 [2026-11-27 21:11:42 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Approval Sample — RE & Law Firm Cold Outreach" | Status: sent
@@ -508,3 +498,26 @@ outreach template and different mail or thing
 [2026-12-11 22:02:04 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> mohammed.alsuwaidi@alsuwaidi.ae | Subject: "Re: Arbitration research for Al Suwaidi" | Status: sent
 [2026-12-11 22:02:05 UTC] [PHASE-2] [STEP-10] DONE      Batch 2 Follow-up #1 complete.
 [2026-12-11 22:02:06 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-11 (FOLLOW_UP_1)" | Status: sent
+[2026-12-12 02:00:44 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 510 to 500 lines.
+[2026-12-12 02:00:44 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-12 02:00:44 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-12 02:00:44 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-12 02:00:45 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-12 02:00:47 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-12 02:00:47 UTC] [PHASE-2] [STEP-10] START     Follow-up #1 Batch 3 (UK): 12 pending leads.
+[2026-12-12 02:01:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> giles.crown@lewissilkin.com | Subject: "Re: AI auditing for Lewis Silkin" | Status: sent
+[2026-12-12 02:02:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> steven.herd@mylondonhome.com | Subject: "Re: Reactivating MyLondonHome's old leads" | Status: sent
+[2026-12-12 02:03:26 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> kye@keatons.com | Subject: "Re: Capturing Keatons' after-hours leads" | Status: sent
+[2026-12-12 02:04:50 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> craig.emden@howardkennedy.com | Subject: "Re: Speeding up Howard Kennedy's RE deals" | Status: sent
+[2026-12-12 02:05:55 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> cairnsl@hamptons.co.uk | Subject: "Re: Automating Hamptons' marketing collateral" | Status: sent
+[2026-12-12 02:07:04 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-12 02:07:05 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> rfitton@wslaw.co.uk | Subject: "Re: Winckworth Sherwood's planning policy AI" | Status: sent
+[2026-12-12 02:08:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> dagace@winkworth.co.uk | Subject: "Re: Standardizing Winkworth's lead quality" | Status: sent
+[2026-12-12 02:09:17 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> sludlow@ludlowthompson.com | Subject: "Re: Ludlow Thompson's lettings bottleneck" | Status: sent
+[2026-12-12 02:10:13 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-12 02:10:14 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> james.carroll@russell-cooke.co.uk | Subject: "Re: Automating Russell-Cooke's client intake" | Status: sent
+[2026-12-12 02:11:19 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-12 02:11:20 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> cnel@johnsand.co | Subject: "Re: Scaling Johns & Co property management" | Status: sent
+[2026-12-12 02:12:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> ali.naqvi@edwincoe.com | Subject: "Re: Edwin Coe's disclosure bottleneck" | Status: sent
+[2026-12-12 02:13:56 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-12 02:13:57 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> rstephens@phb.co.uk | Subject: "Re: Payne Hicks Beach's international workflow" | Status: sent
