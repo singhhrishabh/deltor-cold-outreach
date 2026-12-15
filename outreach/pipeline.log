@@ -1,8 +1,3 @@
-[2026-12-03 04:54:57 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
-[2026-12-03 04:55:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> foutoun@mandcolegal.com | Subject: "Re: M&CO Abu Dhabi regulatory brief speed" | Status: sent
-[2026-12-03 04:56:41 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> stephanie@misconsultants.ae | Subject: "Re: MIS Legal trilingual contract turnaround" | Status: sent
-[2026-12-03 04:57:58 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> andre.saade@aslegal.ae | Subject: "Re: AS Legal VARA & DIFC intake speed" | Status: sent
-[2026-12-03 10:52:31 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
 [2026-12-03 10:52:31 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-03 10:52:31 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-03 10:52:31 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
@@ -503,3 +498,20 @@
 [2026-12-15 05:55:59 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-15 05:55:59 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-15 05:55:59 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 4 already researched and stored in CRM; dispatching pending region.
+[2026-12-15 11:17:16 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 505 to 500 lines.
+[2026-12-15 11:17:16 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-15 11:17:16 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-15 11:17:16 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-15 11:17:17 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 4 already researched and stored in CRM; dispatching pending region.
+[2026-12-15 11:17:19 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jgolenbock@golenbock.com | Subject: "Golenbock's M&A due diligence?" | Status: sent
+[2026-12-15 11:18:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> pgharvey@pbwt.com | Subject: "Patterson Belknap's deposition edge?" | Status: sent
+[2026-12-15 11:19:19 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> sosher@corenyc.com | Subject: "Quick win for Core NYC?" | Status: sent
+[2026-12-15 11:20:23 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> sshore@gslawyers.com | Subject: "Ganfer Shore's research speed?" | Status: sent
+[2026-12-15 11:21:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> mrossi@elegran.com | Subject: "Elegran's CRM data quality?" | Status: sent
+[2026-12-15 11:22:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> sberkin@rutenbergnyc.com | Subject: "Scaling Rutenberg's agent support?" | Status: sent
+[2026-12-15 11:23:33 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> atarter@tarterkrinsky.com | Subject: "Recovering Tarter Krinsky's billable hours?" | Status: sent
+[2026-12-15 11:24:46 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> wallace@clm.com | Subject: "Modernizing Carter Ledyard's archives?" | Status: sent
+[2026-12-15 11:25:47 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sfein@meisterseelig.com | Subject: "Scaling Meister Seelig's intake?" | Status: sent
+[2026-12-15 11:27:02 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> bkhan@hlresidential.com | Subject: "Highline's listing speed?" | Status: sent
+[2026-12-15 11:28:17 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> pschwartz@graubard.com | Subject: "Graubard Miller's redlining process?" | Status: sent
+[2026-12-15 11:29:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> cofer@sewkis.com | Subject: "Automating Seward & Kissel's KYC?" | Status: sent
