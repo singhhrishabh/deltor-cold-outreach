@@ -1,29 +1,3 @@
-[2026-12-05 17:37:49 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-05 17:37:50 UTC] [PHASE-3] [STEP-12] DONE      Today (Sat): No Week 1/2 batches pending Follow-up #1 yet. Next new-lead batch runs Mon–Wed.
-[2026-12-05 21:48:59 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-05 21:49:00 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-05 21:49:00 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-05 21:49:00 UTC] [PHASE-3] [STEP-12] DONE      Today (Sat): No Week 1/2 batches pending Follow-up #1 yet. Next new-lead batch runs Mon–Wed.
-[2026-12-05 22:56:40 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-05 22:56:40 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-05 22:56:40 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-05 22:56:40 UTC] [PHASE-3] [STEP-12] DONE      Today (Sat): No Week 1/2 batches pending Follow-up #1 yet. Next new-lead batch runs Mon–Wed.
-[2026-12-07 16:42:57 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-07 16:42:58 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-07 16:42:58 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-07 16:42:58 UTC] [PHASE-1] [STEP-1] START     Autonomous Batch 2/6: Finding 50 RE & Law Firm leads across MENA, UK, US_EAST, US_WEST.
-[2026-12-07 16:42:59 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
-[2026-12-07 16:43:05 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
-[2026-12-07 16:43:10 UTC] [GEMINI] [RETRY] WARN      gemini-3.5-flash-lite attempt 1/2 failed: Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
-[2026-12-07 16:43:16 UTC] [GEMINI] [FALLBACK] WARN      gemini-3.5-flash-lite exhausted retries (Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe). Trying next model...
-[2026-12-07 16:43:16 UTC] [GEMINI] [RETRY] WARN      gemini-3.1-flash-lite attempt 1/2 failed: Gemini (gemini-3.1-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
-[2026-12-07 16:43:21 UTC] [GEMINI] [FALLBACK] WARN      gemini-3.1-flash-lite exhausted retries (Gemini (gemini-3.1-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe). Trying next model...
-[2026-12-07 16:43:23 UTC] [GEMINI] [RETRY] WARN      gemini-3.8-flash attempt 1/2 failed: Gemini (gemini-3.8-flash, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently experienc. Retrying in 5s...
-[2026-12-07 16:43:29 UTC] [GEMINI] [FALLBACK] WARN      gemini-3.8-flash exhausted retries (Gemini (gemini-3.8-flash, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently experienc). Trying next model...
-[2026-12-07 22:19:59 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-07 22:20:00 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-07 22:20:00 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-07 22:20:00 UTC] [PHASE-1] [STEP-1] START     Autonomous Batch 2/6: Finding 50 RE & Law Firm leads across MENA, UK, US_EAST, US_WEST.
 [2026-12-07 22:20:52 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
 [2026-12-07 22:21:13 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
 [2026-12-07 22:21:40 UTC] [PHASE-1] [STEP-5] DONE      MX-verified 29 leads for Batch 2.
@@ -524,3 +498,20 @@
 [2026-12-16 16:02:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> ali.tumbi@aquaproperties.com | Subject: "Your lead response time" | Status: sent
 [2026-12-16 16:03:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> talal.algaddah@mag.ae | Subject: "MAG's buyer qualification speed" | Status: sent
 [2026-12-16 16:04:25 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> hamdan@alshamsilegal.com | Subject: "Hamdan's case research speed" | Status: sent
+[2026-12-16 19:13:32 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 526 to 500 lines.
+[2026-12-16 19:13:32 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-16 19:13:32 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-16 19:13:32 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-16 19:13:32 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 6 already researched and stored in CRM; dispatching pending region.
+[2026-12-16 19:13:35 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> karl.jansen@freeths.co.uk | Subject: "Freeths' associate productivity" | Status: sent
+[2026-12-16 19:14:47 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> anne.kavanagh@telfordhomes.london | Subject: "Telford's sales automation" | Status: sent
+[2026-12-16 19:15:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> john.schorah@weightmans.com | Subject: "Weightmans' case management" | Status: sent
+[2026-12-16 19:16:47 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> rod.waldie@gateleyplc.com | Subject: "Gateley's legal research AI" | Status: sent
+[2026-12-16 19:17:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> killian.hurley@mountanvil.com | Subject: "Mount Anvil's viewing bookings" | Status: sent
+[2026-12-16 19:18:57 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> andrew.tucker@irwinmitchell.com | Subject: "Irwin Mitchell's intake costs" | Status: sent
+[2026-12-16 19:20:13 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> stephen.conway@galliardhomes.com | Subject: "Galliard's lead conversion rate" | Status: sent
+[2026-12-16 19:21:14 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> david.jackson@shoosmiths.co.uk | Subject: "Shoosmiths' document automation" | Status: sent
+[2026-12-16 19:22:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> allan.walker@fairview.co.uk | Subject: "Fairview's inquiry management" | Status: sent
+[2026-12-16 19:23:34 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> hgordon@graingerplc.co.uk | Subject: "Grainger's tenant onboarding" | Status: sent
+[2026-12-16 19:24:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> richard.medd@brownejacobson.com | Subject: "Browne Jacobson's triage speed" | Status: sent
+[2026-12-16 19:25:52 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> smulryan@ballymoregroup.com | Subject: "Ballymore's customer support AI" | Status: sent
