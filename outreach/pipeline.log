@@ -1,30 +1,3 @@
-[2026-12-03 16:32:13 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
-[2026-12-03 16:32:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jpiedra@kttlaw.com | Subject: "Re: KTT class-action e-discovery speed" | Status: sent
-[2026-12-03 16:33:28 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-03 16:33:31 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> jb@mbreny.com | Subject: "Re: Manhattan co-op board & investor speed" | Status: sent
-[2026-12-03 16:34:29 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-03 16:34:45 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> erin@broadboutique.com | Subject: "Re: Boston + West Palm multi-market lead flow" | Status: sent
-[2026-12-03 16:35:48 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-03 16:36:01 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> rkb@coffeyburlington.com | Subject: "Re: Coffey Burlington trial transcript prep" | Status: sent
-[2026-12-03 16:37:10 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-03 16:37:23 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> mrgrey@esrarealty.com | Subject: "Re: Harlem rental & maintenance triage drag" | Status: sent
-[2026-12-03 16:38:32 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-03 16:38:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> achonoles@kkwc.com | Subject: "Re: KKWC private funds LPA review speed" | Status: sent
-[2026-12-03 16:40:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> eteusink@williamsteusink.com | Subject: "Re: Williams Teusink closing & lease review" | Status: sent
-[2026-12-03 18:40:52 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-03 18:40:52 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-03 18:40:52 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-03 18:40:52 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
-[2026-12-03 18:40:54 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
-[2026-12-03 18:40:54 UTC] [PHASE-2] [STEP-10] START     Follow-up #1 Batch 1 (US_WEST): 12 pending leads.
-[2026-12-03 18:40:54 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
-[2026-12-03 18:41:00 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-03 18:41:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jkim@kbkllp.com | Subject: "Re: KBK Chapter 11 docket & claims speed" | Status: sent
-[2026-12-03 18:42:17 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-03 18:42:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> rachel.fiset@rfzllp.com | Subject: "Re: RFZ Law corporate & discovery bandwidth" | Status: sent
-[2026-12-03 18:43:39 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-03 18:43:40 UTC] [GEMINI] [RETRY] WARN      gemini-3.5-flash-lite attempt 1/2 failed: Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
-[2026-12-03 18:43:45 UTC] [GEMINI] [FALLBACK] WARN      gemini-3.5-flash-lite exhausted retries (Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe). Trying next model...
 [2026-12-03 18:43:46 UTC] [GEMINI] [RETRY] WARN      gemini-3.1-flash-lite attempt 1/2 failed: Gemini (gemini-3.1-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
 [2026-12-03 18:43:52 UTC] [GEMINI] [FALLBACK] WARN      gemini-3.1-flash-lite exhausted retries (Gemini (gemini-3.1-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe). Trying next model...
 [2026-12-03 18:43:53 UTC] [GEMINI] [RETRY] WARN      gemini-3.8-flash attempt 1/2 failed: Gemini (gemini-3.8-flash, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently experienc. Retrying in 5s...
@@ -525,3 +498,20 @@
 [2026-12-16 01:08:22 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> bushra@kbh.ae | Subject: "AI for KBH litigation bundles" | Status: sent
 [2026-12-16 01:09:33 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> zeeshan@betterview.ae | Subject: "Automating Betterview lead follow-up" | Status: sent
 [2026-12-16 01:10:36 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sara.khoja@clydeco.ae | Subject: "AI drafting for Clyde & Co" | Status: sent
+[2026-12-16 04:00:14 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 527 to 500 lines.
+[2026-12-16 04:00:14 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-16 04:00:14 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-16 04:00:14 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-16 04:00:14 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 5 already researched and stored in CRM; dispatching pending region.
+[2026-12-16 04:00:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> simon@rochills.co.uk | Subject: "Freeing up Rochills brokers with AI" | Status: sent
+[2026-12-16 04:01:23 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> david.rosen@schillingspartners.com | Subject: "AI Reputation Monitoring for Schillings" | Status: sent
+[2026-12-16 04:02:34 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jsparrow@savills.com | Subject: "Unifying Savills UK lead data" | Status: sent
+[2026-12-16 04:03:50 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> lee@jamespendleton.co.uk | Subject: "Automating James Pendleton seller nurture" | Status: sent
+[2026-12-16 04:05:02 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> margaret.robertson@withersworldwide.com | Subject: "Streamlining Withers client onboarding" | Status: sent
+[2026-12-16 04:06:05 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> william.beardmore-gray@knightfrank.com | Subject: "AI for Knight Frank ESG" | Status: sent
+[2026-12-16 04:07:18 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> g.gittins@foxtons.co.uk | Subject: "Cutting Foxtons lead costs with AI" | Status: sent
+[2026-12-16 04:08:20 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> james.libson@mishcon.com | Subject: "AI integration for Mishcon de Reya" | Status: sent
+[2026-12-16 04:09:26 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> rachel.lewis@farrer.co.uk | Subject: "AI for Farrer & Co family offices" | Status: sent
+[2026-12-16 04:10:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> pduffy@johndwood.co.uk | Subject: "Capturing John D Wood valuations 24/7" | Status: sent
+[2026-12-16 04:11:53 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> simon.ridpath@crsblaw.com | Subject: "Unifying Charles Russell legal research" | Status: sent
+[2026-12-16 04:13:06 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sdench@stewartslaw.com | Subject: "Cutting Stewarts disclosure costs" | Status: sent
