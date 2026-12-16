@@ -1,22 +1,3 @@
-[2026-12-03 11:09:50 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> michael@macgregorproperty.co.uk | Subject: "Re: Edinburgh lettings onboarding without admin drag" | Status: sent
-[2026-12-03 16:24:58 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-03 16:24:58 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-03 16:24:58 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-03 16:24:59 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
-[2026-12-03 16:25:00 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
-[2026-12-03 16:25:00 UTC] [PHASE-2] [STEP-10] START     Follow-up #1 Batch 1 (US_EAST): 12 pending leads.
-[2026-12-03 16:25:12 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> dmitriy@riseboston.com | Subject: "Re: Boston rental & buyer showing automation" | Status: sent
-[2026-12-03 16:26:32 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
-[2026-12-03 16:26:37 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
-[2026-12-03 16:26:48 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jbuhler@bdhllp.com | Subject: "Re: Buhler Duggal Series A-C diligence speed" | Status: sent
-[2026-12-03 16:28:04 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
-[2026-12-03 16:28:09 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
-[2026-12-03 16:28:12 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> mglennon@bhpklaw.com | Subject: "Re: BHPK medical & discovery chronology AI" | Status: sent
-[2026-12-03 16:29:54 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jose@chezre.com | Subject: "Re: Chez Realty post-acquisition lead speed" | Status: sent
-[2026-12-03 16:31:01 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
-[2026-12-03 16:31:06 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
-[2026-12-03 16:31:10 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> michael@bullrealty.com | Subject: "Re: Bull Realty Crexi & OM bottleneck" | Status: sent
-[2026-12-03 16:32:08 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp. Retrying in 5s...
 [2026-12-03 16:32:13 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Gemini (gemini-3-flash-preview, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently exp). Trying next model...
 [2026-12-03 16:32:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jpiedra@kttlaw.com | Subject: "Re: KTT class-action e-discovery speed" | Status: sent
 [2026-12-03 16:33:28 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
@@ -517,3 +498,30 @@
 [2026-12-15 13:26:05 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sshapiro@weahomes.com | Subject: "Personalized reports for WEA clients?" | Status: sent
 [2026-12-15 13:26:06 UTC] [PHASE-2] [STEP-10] DONE      Batch 4 Email #1 complete.
 [2026-12-15 13:26:08 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-15 (NEW_LEADS)" | Status: sent
+[2026-12-16 00:56:46 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 519 to 500 lines.
+[2026-12-16 00:56:46 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-16 00:56:46 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-16 00:56:46 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-16 00:56:46 UTC] [PHASE-1] [STEP-1] START     Autonomous Batch 5/6: Finding 50 RE & Law Firm leads across MENA, UK, US_EAST, US_WEST.
+[2026-12-16 00:58:41 UTC] [PHASE-1] [STEP-5] DONE      MX-verified 46 leads for Batch 5.
+[2026-12-16 00:58:42 UTC] [PHASE-1] [STEP-8] DONE      Imported Batch 5 to SQLite CRM: {
+  "status": "imported",
+  "batch_number": 5,
+  "week_number": 2,
+  "leads_inserted": 46,
+  "duplicates_skipped": 0,
+  "companies_created": 46,
+  "hot_deals_created": 27
+}
+[2026-12-16 00:58:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> james.lewis@me.knightfrank.com | Subject: "AI for Knight Frank lead triage" | Status: sent
+[2026-12-16 00:59:48 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> abbas@phrealestate.ae | Subject: "Fixing Powerhouse CRM data issues" | Status: sent
+[2026-12-16 01:00:57 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> zarah@exclusive-links.com | Subject: "Automating Exclusive Links rentals" | Status: sent
+[2026-12-16 01:01:54 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> catherine.workman@pinsentmasons.com | Subject: "Regulatory AI for Pinsent Masons" | Status: sent
+[2026-12-16 01:03:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> marco.arato@belex.com | Subject: "AI Due Diligence for BonelliErede" | Status: sent
+[2026-12-16 01:04:14 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> hind@realchoicedubai.com | Subject: "Scaling Real Choice listings with AI" | Status: sent
+[2026-12-16 01:05:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> s.qudah@tamimi.com | Subject: "Automating document review at Al Tamimi" | Status: sent
+[2026-12-16 01:06:13 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> ali@alaidarous.com | Subject: "AI for Al Aidarous arbitration" | Status: sent
+[2026-12-16 01:07:17 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> steven.morgan@savills.me | Subject: "Scaling Savills property management ROI" | Status: sent
+[2026-12-16 01:08:22 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> bushra@kbh.ae | Subject: "AI for KBH litigation bundles" | Status: sent
+[2026-12-16 01:09:33 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> zeeshan@betterview.ae | Subject: "Automating Betterview lead follow-up" | Status: sent
+[2026-12-16 01:10:36 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sara.khoja@clydeco.ae | Subject: "AI drafting for Clyde & Co" | Status: sent
