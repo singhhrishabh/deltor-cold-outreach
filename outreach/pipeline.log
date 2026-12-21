@@ -1,29 +1,3 @@
-[2026-12-15 05:55:59 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-15 05:55:59 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-15 05:55:59 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 4 already researched and stored in CRM; dispatching pending region.
-[2026-12-15 11:17:16 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 505 to 500 lines.
-[2026-12-15 11:17:16 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-15 11:17:16 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-15 11:17:16 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-15 11:17:17 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 4 already researched and stored in CRM; dispatching pending region.
-[2026-12-15 11:17:19 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jgolenbock@golenbock.com | Subject: "Golenbock's M&A due diligence?" | Status: sent
-[2026-12-15 11:18:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> pgharvey@pbwt.com | Subject: "Patterson Belknap's deposition edge?" | Status: sent
-[2026-12-15 11:19:19 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> sosher@corenyc.com | Subject: "Quick win for Core NYC?" | Status: sent
-[2026-12-15 11:20:23 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> sshore@gslawyers.com | Subject: "Ganfer Shore's research speed?" | Status: sent
-[2026-12-15 11:21:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> mrossi@elegran.com | Subject: "Elegran's CRM data quality?" | Status: sent
-[2026-12-15 11:22:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> sberkin@rutenbergnyc.com | Subject: "Scaling Rutenberg's agent support?" | Status: sent
-[2026-12-15 11:23:33 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> atarter@tarterkrinsky.com | Subject: "Recovering Tarter Krinsky's billable hours?" | Status: sent
-[2026-12-15 11:24:46 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> wallace@clm.com | Subject: "Modernizing Carter Ledyard's archives?" | Status: sent
-[2026-12-15 11:25:47 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sfein@meisterseelig.com | Subject: "Scaling Meister Seelig's intake?" | Status: sent
-[2026-12-15 11:27:02 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> bkhan@hlresidential.com | Subject: "Highline's listing speed?" | Status: sent
-[2026-12-15 11:28:17 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> pschwartz@graubard.com | Subject: "Graubard Miller's redlining process?" | Status: sent
-[2026-12-15 11:29:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> cofer@sewkis.com | Subject: "Automating Seward & Kissel's KYC?" | Status: sent
-[2026-12-15 13:13:22 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 517 to 500 lines.
-[2026-12-15 13:13:22 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-15 13:13:22 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-15 13:13:22 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-15 13:13:22 UTC] [PHASE-1] [STEP-6] PROGRESS  Batch 4 already researched and stored in CRM; dispatching pending region.
-[2026-12-15 13:13:25 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jpatterson@allenmatkins.com | Subject: "Allen Matkins' estoppel workflow?" | Status: sent
 [2026-12-15 13:14:42 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> mumansky@theagencyre.com | Subject: "Scaling The Agency's social leads?" | Status: sent
 [2026-12-15 13:15:48 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> bmitchell@jmbm.com | Subject: "JMBM's land use efficiency?" | Status: sent
 [2026-12-15 13:16:53 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> mcamara@coxcastle.com | Subject: "Automating Cox Castle's closings?" | Status: sent
@@ -524,3 +498,29 @@
 [2026-12-21 18:42:58 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> james@stevensonwhyte.co.uk | Subject: "Re: North West block management ticket triage" | Status: sent
 [2026-12-21 18:44:10 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
 [2026-12-21 18:44:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> michael@macgregorproperty.co.uk | Subject: "Re: Edinburgh lettings onboarding without admin drag" | Status: sent
+[2026-12-21 21:58:35 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 526 to 500 lines.
+[2026-12-21 21:58:35 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-21 21:58:35 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-21 21:58:35 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-21 21:58:35 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-21 21:58:37 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-21 21:58:37 UTC] [PHASE-2] [STEP-10] START     Follow-up #2 Batch 1 (US_EAST): 12 pending leads.
+[2026-12-21 21:58:53 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> dmitriy@riseboston.com | Subject: "Re: Boston rental & buyer showing automation" | Status: sent
+[2026-12-21 22:00:04 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jbuhler@bdhllp.com | Subject: "Re: Buhler Duggal Series A-C diligence speed" | Status: sent
+[2026-12-21 22:01:23 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> mglennon@bhpklaw.com | Subject: "Re: BHPK medical & discovery chronology AI" | Status: sent
+[2026-12-21 22:02:31 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jose@chezre.com | Subject: "Re: Chez Realty post-acquisition lead speed" | Status: sent
+[2026-12-21 22:03:44 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 22:03:44 UTC] [GEMINI] [RETRY] WARN      gemini-3.5-flash-lite attempt 1/2 failed: Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
+[2026-12-21 22:03:52 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> michael@bullrealty.com | Subject: "Re: Bull Realty Crexi & OM bottleneck" | Status: sent
+[2026-12-21 22:04:49 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 22:04:51 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jpiedra@kttlaw.com | Subject: "Re: KTT class-action e-discovery speed" | Status: sent
+[2026-12-21 22:06:01 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 22:06:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> jb@mbreny.com | Subject: "Re: Manhattan co-op board & investor speed" | Status: sent
+[2026-12-21 22:07:17 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 22:07:25 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> erin@broadboutique.com | Subject: "Re: Boston + West Palm multi-market lead flow" | Status: sent
+[2026-12-21 22:09:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> rkb@coffeyburlington.com | Subject: "Re: Coffey Burlington trial transcript prep" | Status: sent
+[2026-12-21 22:10:02 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 22:10:06 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> mrgrey@esrarealty.com | Subject: "Re: Harlem rental & maintenance triage drag" | Status: sent
+[2026-12-21 22:11:41 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> achonoles@kkwc.com | Subject: "Re: KKWC private funds LPA review speed" | Status: sent
+[2026-12-21 22:12:37 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 22:12:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> eteusink@williamsteusink.com | Subject: "Re: Williams Teusink closing & lease review" | Status: sent
