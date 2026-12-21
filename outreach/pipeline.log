@@ -1,29 +1,3 @@
-[2026-12-15 13:14:42 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> mumansky@theagencyre.com | Subject: "Scaling The Agency's social leads?" | Status: sent
-[2026-12-15 13:15:48 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> bmitchell@jmbm.com | Subject: "JMBM's land use efficiency?" | Status: sent
-[2026-12-15 13:16:53 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> mcamara@coxcastle.com | Subject: "Automating Cox Castle's closings?" | Status: sent
-[2026-12-15 13:18:04 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> bmacnaughton@ecjlaw.com | Subject: "ECJ's client communication?" | Status: sent
-[2026-12-15 13:19:20 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> cadlam@strandhill.com | Subject: "Strand Hill's South Bay edge?" | Status: sent
-[2026-12-15 13:20:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> pweil@glaserweil.com | Subject: "Managing Glaser Weil's case sentiment?" | Status: sent
-[2026-12-15 13:21:34 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> dpotter@pinnacleestate.com | Subject: "Training Pinnacle's new agents?" | Status: sent
-[2026-12-15 13:22:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> hailyn.chen@mto.com | Subject: "MTO's internal knowledge access?" | Status: sent
-[2026-12-15 13:23:48 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> gpenner@dppre.com | Subject: "Automating DPP's property tagging?" | Status: sent
-[2026-12-15 13:25:00 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> bbaradaran@greenbergglusker.com | Subject: "Litigation efficiency at Greenberg Glusker?" | Status: sent
-[2026-12-15 13:26:05 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sshapiro@weahomes.com | Subject: "Personalized reports for WEA clients?" | Status: sent
-[2026-12-15 13:26:06 UTC] [PHASE-2] [STEP-10] DONE      Batch 4 Email #1 complete.
-[2026-12-15 13:26:08 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-15 (NEW_LEADS)" | Status: sent
-[2026-12-16 00:56:46 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 519 to 500 lines.
-[2026-12-16 00:56:46 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-16 00:56:46 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-16 00:56:46 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-16 00:56:46 UTC] [PHASE-1] [STEP-1] START     Autonomous Batch 5/6: Finding 50 RE & Law Firm leads across MENA, UK, US_EAST, US_WEST.
-[2026-12-16 00:58:41 UTC] [PHASE-1] [STEP-5] DONE      MX-verified 46 leads for Batch 5.
-[2026-12-16 00:58:42 UTC] [PHASE-1] [STEP-8] DONE      Imported Batch 5 to SQLite CRM: {
-  "status": "imported",
-  "batch_number": 5,
-  "week_number": 2,
-  "leads_inserted": 46,
-  "duplicates_skipped": 0,
-  "companies_created": 46,
   "hot_deals_created": 27
 }
 [2026-12-16 00:58:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> james.lewis@me.knightfrank.com | Subject: "AI for Knight Frank lead triage" | Status: sent
@@ -524,3 +498,30 @@
 [2026-12-21 22:11:41 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> achonoles@kkwc.com | Subject: "Re: KKWC private funds LPA review speed" | Status: sent
 [2026-12-21 22:12:37 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
 [2026-12-21 22:12:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> eteusink@williamsteusink.com | Subject: "Re: Williams Teusink closing & lease review" | Status: sent
+[2026-12-21 23:29:02 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 526 to 500 lines.
+[2026-12-21 23:29:02 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-21 23:29:02 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-21 23:29:02 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-21 23:29:02 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-21 23:29:04 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-21 23:29:04 UTC] [PHASE-2] [STEP-10] START     Follow-up #2 Batch 1 (US_WEST): 12 pending leads.
+[2026-12-21 23:29:21 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jkim@kbkllp.com | Subject: "Re: KBK Chapter 11 docket & claims speed" | Status: sent
+[2026-12-21 23:30:36 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 23:30:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> rachel.fiset@rfzllp.com | Subject: "Re: RFZ Law corporate & discovery bandwidth" | Status: sent
+[2026-12-21 23:31:54 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> tlee@novoslawllp.com | Subject: "Re: Novos Law LA retail lease redlining" | Status: sent
+[2026-12-21 23:33:14 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> ken@condolaw.net | Subject: "Re: WUCIOA condo declaration audit speed" | Status: sent
+[2026-12-21 23:34:26 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> kbrockelman@cblawyers.com | Subject: "Re: Coppersmith healthcare privacy triage AI" | Status: sent
+[2026-12-21 23:36:05 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> shustak@shufirm.com | Subject: "Re: FINRA trade-log & exhibit reconciliation" | Status: sent
+[2026-12-21 23:37:19 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 23:37:26 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> dji@cagre.com | Subject: "Re: 100+ LA CRE listings investor matching" | Status: sent
+[2026-12-21 23:38:32 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 23:38:34 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> jgribin@aicrepartners.com | Subject: "Re: 50-broker 1031 net-lease matching AI" | Status: sent
+[2026-12-21 23:39:55 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> jcmorris@tcpre.com | Subject: "Re: SF receivership rent-roll reporting AI" | Status: sent
+[2026-12-21 23:41:09 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 23:41:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> ledonna@edge-re.com | Subject: "Re: Phoenix retail site-selection tour books" | Status: sent
+[2026-12-21 23:42:19 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 23:42:21 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> jbaier@aretelaw.com | Subject: "Re: Arete Law discovery chronology speed" | Status: sent
+[2026-12-21 23:43:21 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
+[2026-12-21 23:43:28 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> danny@sandiegobrokerage.com | Subject: "Re: San Diego sphere-of-influence reactivator" | Status: sent
+[2026-12-21 23:43:29 UTC] [PHASE-2] [STEP-10] DONE      Batch 1 Follow-up #2 complete.
+[2026-12-21 23:43:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-21 (FOLLOW_UP_2)" | Status: sent
