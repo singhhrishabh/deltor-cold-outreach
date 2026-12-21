@@ -1,27 +1,3 @@
-[2026-12-12 20:34:58 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> ahmed.ibrahim@ibrahimlaw.com | Subject: "Re: Speeding up Ibrahim & Partners IPOs" | Status: sent
-[2026-12-12 20:36:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> hamish@whiteandco.ae | Subject: "Re: Scaling White & Co's sales volume" | Status: sent
-[2026-12-12 20:37:27 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-12 20:37:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> mark@luxuryproperty.com | Subject: "Re: Vetting LuxuryProperty.com leads with AI" | Status: sent
-[2026-12-12 20:38:37 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> bahmed@afridi-angell.com | Subject: "Re: Contract automation for Afridi & Angell" | Status: sent
-[2026-12-12 20:39:58 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> jdavidson@davidsoncolaw.com | Subject: "Re: Streamlining Davidson & Co onboarding" | Status: sent
-[2026-12-12 20:41:17 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> s.jafar@hadefpartners.com | Subject: "Re: Cutting Hadef & Partners' admin time" | Status: sent
-[2026-12-12 20:42:31 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> firas@famproperties.com | Subject: "Re: AI advantage for fäm Properties" | Status: sent
-[2026-12-12 20:43:32 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-12 20:43:34 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sunil@stalawfirm.com | Subject: "Re: STA Law's legal research bottleneck" | Status: sent
-[2026-12-12 20:43:34 UTC] [PHASE-2] [STEP-10] DONE      Batch 3 Follow-up #1 complete.
-[2026-12-12 20:43:36 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-12 (FOLLOW_UP_1)" | Status: sent
-[2026-12-13 00:46:01 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 524 to 500 lines.
-[2026-12-13 00:46:01 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-13 00:46:01 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-13 00:46:01 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-13 00:46:01 UTC] [PHASE-3] [STEP-12] DONE      Today (Sun): Sunday — rest day, no emails sent.
-[2026-12-13 05:33:28 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 505 to 500 lines.
-[2026-12-13 05:33:28 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-13 05:33:29 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-13 05:33:29 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-13 05:33:29 UTC] [PHASE-3] [STEP-12] DONE      Today (Sun): Sunday — rest day, no emails sent.
-[2026-12-13 06:47:52 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 505 to 500 lines.
-[2026-12-13 06:47:52 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
 [2026-12-13 06:47:53 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-13 06:47:53 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-13 06:47:53 UTC] [PHASE-3] [STEP-12] DONE      Today (Sun): Sunday — rest day, no emails sent.
@@ -522,3 +498,25 @@
 [2026-12-19 20:17:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> mark@mainstreetrealtors.com | Subject: "Re: AI for Main Street's CRM" | Status: sent
 [2026-12-19 20:17:44 UTC] [PHASE-2] [STEP-10] DONE      Batch 6 Follow-up #1 complete.
 [2026-12-19 20:17:46 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-19 (FOLLOW_UP_1)" | Status: sent
+[2026-12-21 12:41:48 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 524 to 500 lines.
+[2026-12-21 12:41:48 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-21 12:41:48 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-21 12:41:48 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-21 12:41:48 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-21 12:41:50 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-21 12:41:50 UTC] [PHASE-2] [STEP-10] START     Follow-up #2 Batch 1 (MENA): 13 pending leads.
+[2026-12-21 12:42:08 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> ajaz@mirihomes.com | Subject: "Re: Miri Homes Sydney roadshow buyer speed" | Status: sent
+[2026-12-21 12:43:21 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> serban@fgrealty.qa | Subject: "Re: FGREALTY luxury portal lead conversion" | Status: sent
+[2026-12-21 12:44:45 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> mad@adglegal.com | Subject: "Re: ADG Legal multi-office arbitration speed" | Status: sent
+[2026-12-21 12:46:02 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> tariq@baytirealestate.com | Subject: "Re: Bayti Property Finder lead routing lag" | Status: sent
+[2026-12-21 12:47:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> osama@togetherrealestate.ae | Subject: "Re: Lean Dubai viewing scheduling automation" | Status: sent
+[2026-12-21 12:48:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> tarekelzeny@roseislandre.com | Subject: "Re: Abu Dhabi + Dubai SuperAgent response speed" | Status: sent
+[2026-12-21 12:49:44 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> alisaeedi@horizlaw.ae | Subject: "Re: Horizons & Co bilingual bundle prep" | Status: sent
+[2026-12-21 12:50:54 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> zaid@earedubai.ae | Subject: "Re: 60+ Bayut listings follow-up leak" | Status: sent
+[2026-12-21 12:52:18 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> mazin.rm@sasna.qa | Subject: "Re: Sasna Doha agent dispatch speed" | Status: sent
+[2026-12-21 12:53:52 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> ikassir@thefirmdubai.com | Subject: "Re: The Firm Dubai partner review bottleneck" | Status: sent
+[2026-12-21 12:55:01 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> foutoun@mandcolegal.com | Subject: "Re: M&CO Abu Dhabi regulatory brief speed" | Status: sent
+[2026-12-21 12:57:57 UTC] [GEMINI] [RETRY] WARN      gemini-3-flash-preview attempt 1/2 failed: Net::ReadTimeout with #<TCPSocket:(closed)>. Retrying in 5s...
+[2026-12-21 13:00:02 UTC] [GEMINI] [FALLBACK] WARN      gemini-3-flash-preview exhausted retries (Net::ReadTimeout with #<TCPSocket:(closed)>). Trying next model...
+[2026-12-21 13:00:10 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> stephanie@misconsultants.ae | Subject: "Re: MIS Legal trilingual contract turnaround" | Status: sent
+[2026-12-21 13:01:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> andre.saade@aslegal.ae | Subject: "Re: AS Legal VARA & DIFC intake speed" | Status: sent
