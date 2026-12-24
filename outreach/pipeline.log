@@ -1,32 +1,3 @@
-[2026-12-17 11:43:34 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> nikita.k@metropolitan.realestate | Subject: "Re: Metropolitan's Abu Dhabi expansion and lead speed" | Status: sent
-[2026-12-17 15:30:33 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 520 to 500 lines.
-[2026-12-17 15:30:33 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-17 15:30:33 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-17 15:30:33 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-17 15:30:33 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
-[2026-12-17 15:30:35 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
-[2026-12-17 15:30:35 UTC] [PHASE-2] [STEP-10] START     Follow-up #1 Batch 4 (UK): 12 pending leads.
-[2026-12-17 15:30:58 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> j.evans@dng.co.uk | Subject: "Re: Cutting D&G's rental admin costs" | Status: sent
-[2026-12-17 15:32:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> l.harding@struttandparker.com | Subject: "Re: Speeding up Strutt & Parker listings" | Status: sent
-[2026-12-17 15:33:52 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> j.peak@kfh.co.uk | Subject: "Re: Standardizing KFH's lead qualification" | Status: sent
-[2026-12-17 15:35:10 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> d.marshall@anthonygold.co.uk | Subject: "Re: Fixing Anthony Gold's conflict check speed" | Status: sent
-[2026-12-17 15:36:41 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> c.benson@leighday.co.uk | Subject: "Re: Managing Leigh Day's group claim intake" | Status: sent
-[2026-12-17 15:38:04 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> s.kightley@osborneslaw.com | Subject: "Re: Automating Osbornes' client updates" | Status: sent
-[2026-12-17 15:39:14 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> e.pembridge@fishermeredith.co.uk | Subject: "Re: Automating Fisher Meredith's court forms" | Status: sent
-[2026-12-17 15:40:17 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-17 15:40:19 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> v.joshi@hja.net | Subject: "Re: Scaling HJA's legal aid processing" | Status: sent
-[2026-12-17 15:41:32 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-17 15:41:33 UTC] [GEMINI] [RETRY] WARN      gemini-3.5-flash-lite attempt 1/2 failed: Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
-[2026-12-17 15:41:45 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> t.allen@bindmans.com | Subject: "Re: AI for Bindmans' evidence indexing" | Status: sent
-[2026-12-17 15:43:06 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> r.nichols@portico.com | Subject: "Re: Automating Portico's maintenance scheduling" | Status: sent
-[2026-12-17 15:44:04 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-17 15:44:04 UTC] [GEMINI] [RETRY] WARN      gemini-3.5-flash-lite attempt 1/2 failed: Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
-[2026-12-17 15:44:09 UTC] [GEMINI] [FALLBACK] WARN      gemini-3.5-flash-lite exhausted retries (Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe). Trying next model...
-[2026-12-17 15:44:14 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> j.gray@cluttons.com | Subject: "Re: Automating Cluttons' portfolio reporting" | Status: sent
-[2026-12-17 15:45:23 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-17 15:45:24 UTC] [GEMINI] [RETRY] WARN      gemini-3.5-flash-lite attempt 1/2 failed: Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
-[2026-12-17 15:45:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> m.granger@carterjonas.co.uk | Subject: "Re: Automating Carter Jonas' AML checks" | Status: sent
-[2026-12-17 18:53:17 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 527 to 500 lines.
 [2026-12-17 18:53:17 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
 [2026-12-17 18:53:18 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-17 18:53:18 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
@@ -527,3 +498,22 @@
 [2026-12-23 22:05:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> mnourmand@nourmand.com | Subject: "Re: Nourmand's lead qualification" | Status: sent
 [2026-12-23 22:05:11 UTC] [PHASE-2] [STEP-10] DONE      Batch 3 Follow-up #2 complete.
 [2026-12-23 22:05:13 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-23 (FOLLOW_UP_2)" | Status: sent
+[2026-12-24 12:10:37 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 529 to 500 lines.
+[2026-12-24 12:10:37 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-24 12:10:38 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-24 12:10:38 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-24 12:10:38 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-24 12:10:59 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-24 12:10:59 UTC] [PHASE-2] [STEP-10] START     Follow-up #2 Batch 4 (MENA): 12 pending leads.
+[2026-12-24 12:11:19 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> sultan@sapadvocates.com | Subject: "Re: Speeding up SAP's due diligence" | Status: sent
+[2026-12-24 12:12:36 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> saleem@aeontrisl.com | Subject: "Re: Aeon & Trisl lead response speed" | Status: sent
+[2026-12-24 12:13:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> vijay@a1properties.ae | Subject: "Re: Reviving A1 Properties' old lead database" | Status: sent
+[2026-12-24 12:15:23 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> f.alfred@sobharealty.com | Subject: "Re: Scaling Sobha's support for new launches" | Status: sent
+[2026-12-24 12:16:46 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> abdelaziz@alhanaee.com | Subject: "Re: Automating Alhanaee's litigation billing" | Status: sent
+[2026-12-24 12:18:00 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> j.fichte@fichtelegal.com | Subject: "Re: AI for Fichte's maritime contract reviews" | Status: sent
+[2026-12-24 12:19:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> g.azar@luxhabitat.ae | Subject: "Re: Automating Luxhabitat's high-net-worth onboarding" | Status: sent
+[2026-12-24 12:20:20 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> d.engel@evrealestate.com | Subject: "Re: Fixing Engel & Völkers CRM data gaps" | Status: sent
+[2026-12-24 12:21:37 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> ashraf@motei.com | Subject: "Re: Automating Motei's SME contract drafting" | Status: sent
+[2026-12-24 12:22:52 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> n.alosaiba@globaladvocacy.com | Subject: "Re: Connecting Global Advocacy's regional knowledge" | Status: sent
+[2026-12-24 12:24:02 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> hassan@alrowaad.ae | Subject: "Re: Automating Al Rowaad's consultation bookings" | Status: sent
+[2026-12-24 12:25:20 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> nikita.k@metropolitan.realestate | Subject: "Re: Metropolitan's Abu Dhabi expansion and lead speed" | Status: sent
