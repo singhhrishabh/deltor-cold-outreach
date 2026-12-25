@@ -1,33 +1,3 @@
-[2026-12-18 11:00:02 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> zarah@exclusive-links.com | Subject: "Re: Automating Exclusive Links rentals" | Status: sent
-[2026-12-18 11:01:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> catherine.workman@pinsentmasons.com | Subject: "Re: Regulatory AI for Pinsent Masons" | Status: sent
-[2026-12-18 11:02:46 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> marco.arato@belex.com | Subject: "Re: AI Due Diligence for BonelliErede" | Status: sent
-[2026-12-18 11:03:53 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> hind@realchoicedubai.com | Subject: "Re: Scaling Real Choice listings with AI" | Status: sent
-[2026-12-18 11:05:26 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> s.qudah@tamimi.com | Subject: "Re: Automating document review at Al Tamimi" | Status: sent
-[2026-12-18 11:06:37 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> ali@alaidarous.com | Subject: "Re: AI for Al Aidarous arbitration" | Status: sent
-[2026-12-18 11:07:52 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> steven.morgan@savills.me | Subject: "Re: Scaling Savills property management ROI" | Status: sent
-[2026-12-18 11:09:11 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> bushra@kbh.ae | Subject: "Re: AI for KBH litigation bundles" | Status: sent
-[2026-12-18 11:10:21 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> zeeshan@betterview.ae | Subject: "Re: Automating Betterview lead follow-up" | Status: sent
-[2026-12-18 11:11:33 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sara.khoja@clydeco.ae | Subject: "Re: AI drafting for Clyde & Co" | Status: sent
-[2026-12-18 15:30:15 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 519 to 500 lines.
-[2026-12-18 15:30:15 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
-[2026-12-18 15:30:16 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
-[2026-12-18 15:30:16 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
-[2026-12-18 15:30:16 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
-[2026-12-18 15:30:17 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
-[2026-12-18 15:30:18 UTC] [PHASE-2] [STEP-10] START     Follow-up #1 Batch 5 (UK): 12 pending leads.
-[2026-12-18 15:30:29 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> simon@rochills.co.uk | Subject: "Re: Freeing up Rochills brokers with AI" | Status: sent
-[2026-12-18 15:31:35 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> david.rosen@schillingspartners.com | Subject: "Re: AI Reputation Monitoring for Schillings" | Status: sent
-[2026-12-18 15:32:49 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jsparrow@savills.com | Subject: "Re: Unifying Savills UK lead data" | Status: sent
-[2026-12-18 15:33:59 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> lee@jamespendleton.co.uk | Subject: "Re: Automating James Pendleton seller nurture" | Status: sent
-[2026-12-18 15:35:21 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> margaret.robertson@withersworldwide.com | Subject: "Re: Streamlining Withers client onboarding" | Status: sent
-[2026-12-18 15:36:21 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> william.beardmore-gray@knightfrank.com | Subject: "Re: AI for Knight Frank ESG" | Status: sent
-[2026-12-18 15:37:37 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> g.gittins@foxtons.co.uk | Subject: "Re: Cutting Foxtons lead costs with AI" | Status: sent
-[2026-12-18 15:38:54 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> james.libson@mishcon.com | Subject: "Re: AI integration for Mishcon de Reya" | Status: sent
-[2026-12-18 15:39:57 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-18 15:40:02 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> rachel.lewis@farrer.co.uk | Subject: "Re: AI for Farrer & Co family offices" | Status: sent
-[2026-12-18 15:41:08 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> pduffy@johndwood.co.uk | Subject: "Re: Capturing John D Wood valuations 24/7" | Status: sent
-[2026-12-18 15:42:13 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-18 15:42:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> simon.ridpath@crsblaw.com | Subject: "Re: Unifying Charles Russell legal research" | Status: sent
 [2026-12-18 15:43:23 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
 [2026-12-18 15:43:25 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sdench@stewartslaw.com | Subject: "Re: Cutting Stewarts disclosure costs" | Status: sent
 [2026-12-18 18:42:35 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 522 to 500 lines.
@@ -528,3 +498,22 @@
 [2026-12-24 22:05:06 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sshapiro@weahomes.com | Subject: "Re: Personalized reports for WEA clients?" | Status: sent
 [2026-12-24 22:05:06 UTC] [PHASE-2] [STEP-10] DONE      Batch 4 Follow-up #2 complete.
 [2026-12-24 22:05:07 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> rishsingh286@gmail.com | Subject: "Daily Outreach Summary — 2026-12-24 (FOLLOW_UP_2)" | Status: sent
+[2026-12-25 11:58:18 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 530 to 500 lines.
+[2026-12-25 11:58:18 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-25 11:58:18 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-25 11:58:18 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-25 11:58:18 UTC] [PHASE-2] [REPLY-CHECK] START     Checking Gmail IMAP for prospect replies before follow-up dispatch...
+[2026-12-25 11:58:20 UTC] [PHASE-2] [REPLY-CHECK] DONE      No new replies found.
+[2026-12-25 11:58:20 UTC] [PHASE-2] [STEP-10] START     Follow-up #2 Batch 5 (MENA): 12 pending leads.
+[2026-12-25 11:58:31 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> james.lewis@me.knightfrank.com | Subject: "Re: AI for Knight Frank lead triage" | Status: sent
+[2026-12-25 11:59:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> abbas@phrealestate.ae | Subject: "Re: Fixing Powerhouse CRM data issues" | Status: sent
+[2026-12-25 12:00:56 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> zarah@exclusive-links.com | Subject: "Re: Automating Exclusive Links rentals" | Status: sent
+[2026-12-25 12:02:16 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> catherine.workman@pinsentmasons.com | Subject: "Re: Regulatory AI for Pinsent Masons" | Status: sent
+[2026-12-25 12:03:27 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> marco.arato@belex.com | Subject: "Re: AI Due Diligence for BonelliErede" | Status: sent
+[2026-12-25 12:05:33 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> hind@realchoicedubai.com | Subject: "Re: Scaling Real Choice listings with AI" | Status: sent
+[2026-12-25 12:06:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> s.qudah@tamimi.com | Subject: "Re: Automating document review at Al Tamimi" | Status: sent
+[2026-12-25 12:08:10 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> ali@alaidarous.com | Subject: "Re: AI for Al Aidarous arbitration" | Status: sent
+[2026-12-25 12:09:30 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> steven.morgan@savills.me | Subject: "Re: Scaling Savills property management ROI" | Status: sent
+[2026-12-25 12:10:43 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> bushra@kbh.ae | Subject: "Re: AI for KBH litigation bundles" | Status: sent
+[2026-12-25 12:12:12 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> zeeshan@betterview.ae | Subject: "Re: Automating Betterview lead follow-up" | Status: sent
+[2026-12-25 12:13:40 UTC] [PHASE-2] [STEP-10] SEND      [MB-5] -> sara.khoja@clydeco.ae | Subject: "Re: AI drafting for Clyde & Co" | Status: sent
