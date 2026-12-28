@@ -1,5 +1,5 @@
 window.CRM_DATA = {
-  "generated_at": "2026-12-26T20:52:10Z",
+  "generated_at": "2026-12-28T13:57:19Z",
   "campaigns": [
     {
       "id": 1,
