@@ -1,8 +1,3 @@
-[2026-12-21 21:58:37 UTC] [PHASE-2] [STEP-10] START     Follow-up #2 Batch 1 (US_EAST): 12 pending leads.
-[2026-12-21 21:58:53 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> dmitriy@riseboston.com | Subject: "Re: Boston rental & buyer showing automation" | Status: sent
-[2026-12-21 22:00:04 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> jbuhler@bdhllp.com | Subject: "Re: Buhler Duggal Series A-C diligence speed" | Status: sent
-[2026-12-21 22:01:23 UTC] [PHASE-2] [STEP-10] SEND      [MB-1] -> mglennon@bhpklaw.com | Subject: "Re: BHPK medical & discovery chronology AI" | Status: sent
-[2026-12-21 22:02:31 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> jose@chezre.com | Subject: "Re: Chez Realty post-acquisition lead speed" | Status: sent
 [2026-12-21 22:03:44 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
 [2026-12-21 22:03:44 UTC] [GEMINI] [RETRY] WARN      gemini-3.5-flash-lite attempt 1/2 failed: Gemini (gemini-3.5-flash-lite, search=false) HTTP 503: { "error": { "code": 503, "message": "This model is currently expe. Retrying in 5s...
 [2026-12-21 22:03:52 UTC] [PHASE-2] [STEP-10] SEND      [MB-2] -> michael@bullrealty.com | Subject: "Re: Bull Realty Crexi & OM bottleneck" | Status: sent
@@ -503,3 +498,8 @@
 [2026-12-29 00:52:24 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-29 00:52:24 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-29 00:52:24 UTC] [PHASE-3] [STEP-12] DONE      Today (Tue): All 300 leads across 6 batches received Email #1, Follow-up #1, and Follow-up #2.
+[2026-12-29 13:21:10 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 505 to 500 lines.
+[2026-12-29 13:21:10 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-29 13:21:10 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-29 13:21:10 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-29 13:21:11 UTC] [PHASE-3] [STEP-12] DONE      Today (Tue): All 300 leads across 6 batches received Email #1, Follow-up #1, and Follow-up #2.
