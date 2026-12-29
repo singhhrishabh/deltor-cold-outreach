@@ -1,8 +1,3 @@
-[2026-12-21 22:06:01 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-21 22:06:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> jb@mbreny.com | Subject: "Re: Manhattan co-op board & investor speed" | Status: sent
-[2026-12-21 22:07:17 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
-[2026-12-21 22:07:25 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> erin@broadboutique.com | Subject: "Re: Boston + West Palm multi-market lead flow" | Status: sent
-[2026-12-21 22:09:03 UTC] [PHASE-2] [STEP-10] SEND      [MB-3] -> rkb@coffeyburlington.com | Subject: "Re: Coffey Burlington trial transcript prep" | Status: sent
 [2026-12-21 22:10:02 UTC] [GEMINI] [FALLBACK] WARN      Gemini (gemini-3-flash-preview, search=false) HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head — trying next model.
 [2026-12-21 22:10:06 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> mrgrey@esrarealty.com | Subject: "Re: Harlem rental & maintenance triage drag" | Status: sent
 [2026-12-21 22:11:41 UTC] [PHASE-2] [STEP-10] SEND      [MB-4] -> achonoles@kkwc.com | Subject: "Re: KKWC private funds LPA review speed" | Status: sent
@@ -503,3 +498,8 @@
 [2026-12-29 16:53:18 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
 [2026-12-29 16:53:18 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
 [2026-12-29 16:53:18 UTC] [PHASE-3] [STEP-12] DONE      Today (Tue): All 300 leads across 6 batches received Email #1, Follow-up #1, and Follow-up #2.
+[2026-12-29 21:06:42 UTC] [SYSTEM] [LOG] INFO      Truncated pipeline.log from 505 to 500 lines.
+[2026-12-29 21:06:42 UTC] [PRE-FLIGHT] [PF-1] START     DNS check started for deltoraihq.com
+[2026-12-29 21:06:42 UTC] [PRE-FLIGHT] [PF-1] PROGRESS  SPF PASS | DKIM PASS | DMARC PASS for deltoraihq.com
+[2026-12-29 21:06:42 UTC] [PRE-FLIGHT] [PF-1] DONE      All 1 domain(s) passed DNS checks.
+[2026-12-29 21:06:43 UTC] [PHASE-3] [STEP-12] DONE      Today (Tue): All 300 leads across 6 batches received Email #1, Follow-up #1, and Follow-up #2.
